@@ -1,0 +1,49 @@
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+binomial(35, 17) = 4537567650
+expected = 4537567650
+correct = yes
+time: 1.424325 seconds
+OMPD_CALC_TIME_SECONDS=1.424324989
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+binomial(35, 17) = 4537567650
+expected = 4537567650
+correct = yes
+time: 1.412359 seconds
+OMPD_CALC_TIME_SECONDS=1.412358999
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+binomial(35, 17) = 4537567650
+expected = 4537567650
+correct = yes
+time: 1.408781 seconds
+OMPD_CALC_TIME_SECONDS=1.408781052
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+binomial(35, 17) = 4537567650
+expected = 4537567650
+correct = yes
+time: 1.432903 seconds
+OMPD_CALC_TIME_SECONDS=1.432903051
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+binomial(35, 17) = 4537567650
+expected = 4537567650
+correct = yes
+time: 1.354847 seconds
+OMPD_CALC_TIME_SECONDS=1.354846954
+
+ Performance counter stats for 'mpirun --use-hwthread-cpus -np 13 ../ompd.out 35 17 20' (5 runs):
+
+         18,714.36 msec task-clock                #    8.727 CPUs utilized            ( +-  0.94% )
+            28,350      context-switches          #    1.462 K/sec                    ( +-  0.83% )
+               723      cpu-migrations            #   37.283 /sec                     ( +-  1.41% )
+           116,172      page-faults               #    5.991 K/sec                    ( +-  0.42% )
+    46,868,631,264      cycles                    #    2.417 GHz                      ( +-  1.08% )
+   130,312,206,796      instructions              #    2.67  insn per cycle           ( +-  1.42% )
+    31,757,908,493      branches                  #    1.638 G/sec                    ( +-  1.22% )
+       118,548,101      branch-misses             #    0.36% of all branches          ( +-  1.92% )
+
+            2.1444 +- 0.0142 seconds time elapsed  ( +-  0.66% )
+

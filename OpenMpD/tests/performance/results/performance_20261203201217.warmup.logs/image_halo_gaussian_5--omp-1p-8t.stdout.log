@@ -1,0 +1,5 @@
+Imagen leida: 512x512
+Filtro Gaussiano 5x5 completado en 1.516096 s
+OMPD_CALC_TIME_SECONDS=1.516095576
+Para visualizar:
+convert result.out result.out.png

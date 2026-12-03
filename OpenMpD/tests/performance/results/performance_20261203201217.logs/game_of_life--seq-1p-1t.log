@@ -1,0 +1,24 @@
+Execution time: 14.9325 seconds
+OMPD_CALC_TIME_SECONDS=14.932451000
+Execution time: 14.9941 seconds
+OMPD_CALC_TIME_SECONDS=14.994108000
+Execution time: 14.9809 seconds
+OMPD_CALC_TIME_SECONDS=14.980901000
+Execution time: 14.9846 seconds
+OMPD_CALC_TIME_SECONDS=14.984625000
+Execution time: 14.95 seconds
+OMPD_CALC_TIME_SECONDS=14.950025000
+
+ Performance counter stats for '../sequential.out 1000 1000 8000 0' (5 runs):
+
+         14,949.67 msec task-clock                #    0.998 CPUs utilized            ( +-  0.07% )
+             1,393      context-switches          #   93.075 /sec                     ( +-  4.07% )
+                 0      cpu-migrations            #    0.000 /sec                   
+             2,016      page-faults               #  134.702 /sec                     ( +-  0.02% )
+    47,553,152,671      cycles                    #    3.177 GHz                      ( +-  0.05% )
+   178,989,589,707      instructions              #    3.76  insn per cycle           ( +-  0.01% )
+    16,302,452,518      branches                  #    1.089 G/sec                    ( +-  0.01% )
+         8,179,777      branch-misses             #    0.05% of all branches          ( +-  0.08% )
+
+           14.9780 +- 0.0118 seconds time elapsed  ( +-  0.08% )
+

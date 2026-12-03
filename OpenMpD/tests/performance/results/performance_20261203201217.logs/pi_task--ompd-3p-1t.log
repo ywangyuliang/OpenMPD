@@ -1,0 +1,44 @@
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+num_steps = 1000000000
+pi = 3.141592653589821
+time = 2.532387 seconds
+OMPD_CALC_TIME_SECONDS=2.532387018
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+num_steps = 1000000000
+pi = 3.141592653589821
+time = 2.496241 seconds
+OMPD_CALC_TIME_SECONDS=2.496241093
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+num_steps = 1000000000
+pi = 3.141592653589821
+time = 2.538105 seconds
+OMPD_CALC_TIME_SECONDS=2.538105011
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+num_steps = 1000000000
+pi = 3.141592653589821
+time = 2.553329 seconds
+OMPD_CALC_TIME_SECONDS=2.553328991
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+num_steps = 1000000000
+pi = 3.141592653589821
+time = 2.629737 seconds
+OMPD_CALC_TIME_SECONDS=2.629737139
+
+ Performance counter stats for 'mpirun -np 3 ../ompd.out 1000000000' (5 runs):
+
+          7,446.84 msec task-clock                #    2.638 CPUs utilized            ( +-  0.93% )
+             4,354      context-switches          #  604.997 /sec                     ( +-  0.38% )
+                93      cpu-migrations            #   12.923 /sec                     ( +-  3.02% )
+            14,115      page-faults               #    1.961 K/sec                    ( +-  0.03% )
+    22,586,408,682      cycles                    #    3.138 GHz                      ( +-  0.65% )
+    33,416,822,196      instructions              #    1.52  insn per cycle           ( +-  0.80% )
+     5,387,777,959      branches                  #  748.643 M/sec                    ( +-  0.97% )
+        25,882,391      branch-misses             #    0.50% of all branches          ( +-  1.04% )
+
+            2.8227 +- 0.0233 seconds time elapsed  ( +-  0.83% )
+

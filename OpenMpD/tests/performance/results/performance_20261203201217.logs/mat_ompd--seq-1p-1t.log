@@ -1,0 +1,39 @@
+Producto A(1536, 1536) x B(1536, 1536)
+Total time using ijk was 28.527126 seconds
+Total time using ikj was 2.200257 seconds
+OMPD_CALC_TIME_SECONDS=30.727383375
+Test Passed!!!
+Producto A(1536, 1536) x B(1536, 1536)
+Total time using ijk was 28.519495 seconds
+Total time using ikj was 2.208866 seconds
+OMPD_CALC_TIME_SECONDS=30.728361130
+Test Passed!!!
+Producto A(1536, 1536) x B(1536, 1536)
+Total time using ijk was 28.493849 seconds
+Total time using ikj was 2.205253 seconds
+OMPD_CALC_TIME_SECONDS=30.699101925
+Test Passed!!!
+Producto A(1536, 1536) x B(1536, 1536)
+Total time using ijk was 28.472048 seconds
+Total time using ikj was 2.211118 seconds
+OMPD_CALC_TIME_SECONDS=30.683165789
+Test Passed!!!
+Producto A(1536, 1536) x B(1536, 1536)
+Total time using ijk was 28.491510 seconds
+Total time using ikj was 2.203478 seconds
+OMPD_CALC_TIME_SECONDS=30.694988489
+Test Passed!!!
+
+ Performance counter stats for '../sequential.out 1536 1536 1536 1536' (5 runs):
+
+         30,691.04 msec task-clock                #    0.999 CPUs utilized            ( +-  0.03% )
+             3,328      context-switches          #  108.375 /sec                     ( +-  3.23% )
+                 4      cpu-migrations            #    0.130 /sec                     ( +- 46.77% )
+            11,600      page-faults               #  377.749 /sec                     ( +-  0.01% )
+    97,692,993,601      cycles                    #    3.181 GHz                      ( +-  0.02% )
+    54,605,341,229      instructions              #    0.56  insn per cycle           ( +-  0.00% )
+     7,290,855,059      branches                  #  237.424 M/sec                    ( +-  0.01% )
+         5,067,783      branch-misses             #    0.07% of all branches          ( +-  0.30% )
+
+           30.7342 +- 0.0101 seconds time elapsed  ( +-  0.03% )
+

@@ -1,0 +1,44 @@
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Total time using ijk was 2.902663 seconds
+Total time using ikj was 0.318813 seconds
+OMPD_CALC_TIME_SECONDS=3.221476018
+Test Passed!!!
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Total time using ijk was 2.900068 seconds
+Total time using ikj was 0.318087 seconds
+OMPD_CALC_TIME_SECONDS=3.218155026
+Test Passed!!!
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Total time using ijk was 2.900538 seconds
+Total time using ikj was 0.317387 seconds
+OMPD_CALC_TIME_SECONDS=3.217924953
+Test Passed!!!
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Total time using ijk was 2.904316 seconds
+Total time using ikj was 0.317496 seconds
+OMPD_CALC_TIME_SECONDS=3.221811950
+Test Passed!!!
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Total time using ijk was 2.903507 seconds
+Total time using ikj was 0.319747 seconds
+OMPD_CALC_TIME_SECONDS=3.223253995
+Test Passed!!!
+
+ Performance counter stats for 'mpirun --use-hwthread-cpus -np 24 ../ompd.out 1536 1536 1536 1536' (5 runs):
+
+         79,248.24 msec task-clock                #   20.330 CPUs utilized            ( +-  0.05% )
+            48,090      context-switches          #  607.227 /sec                     ( +-  1.94% )
+             4,835      cpu-migrations            #   61.051 /sec                     ( +-  1.00% )
+           268,494      page-faults               #    3.390 K/sec                    ( +-  0.54% )
+   204,569,917,905      cycles                    #    2.583 GHz                      ( +-  0.04% )
+    71,845,453,572      instructions              #    0.35  insn per cycle           ( +-  0.16% )
+    10,894,450,066      branches                  #  137.563 M/sec                    ( +-  0.21% )
+        34,770,209      branch-misses             #    0.32% of all branches          ( +-  0.54% )
+
+           3.89803 +- 0.00802 seconds time elapsed  ( +-  0.21% )
+

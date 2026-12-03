@@ -1,0 +1,64 @@
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+JuliaSet: 1000, 1000, -0.850000, 0.000000, 2.000000, 2000
+Tiempo Julia = 5.191291 segundos
+OMPD_CALC_TIME_SECONDS=5.191290855
+
+TGA_WRITE:
+  Graphics data saved as 'julia_set.tga'
+
+JULIA_SET. Finalizado
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+JuliaSet: 1000, 1000, -0.850000, 0.000000, 2.000000, 2000
+Tiempo Julia = 5.169391 segundos
+OMPD_CALC_TIME_SECONDS=5.169391155
+
+TGA_WRITE:
+  Graphics data saved as 'julia_set.tga'
+
+JULIA_SET. Finalizado
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+JuliaSet: 1000, 1000, -0.850000, 0.000000, 2.000000, 2000
+Tiempo Julia = 5.187794 segundos
+OMPD_CALC_TIME_SECONDS=5.187794209
+
+TGA_WRITE:
+  Graphics data saved as 'julia_set.tga'
+
+JULIA_SET. Finalizado
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+JuliaSet: 1000, 1000, -0.850000, 0.000000, 2.000000, 2000
+Tiempo Julia = 5.156544 segundos
+OMPD_CALC_TIME_SECONDS=5.156544209
+
+TGA_WRITE:
+  Graphics data saved as 'julia_set.tga'
+
+JULIA_SET. Finalizado
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+JuliaSet: 1000, 1000, -0.850000, 0.000000, 2.000000, 2000
+Tiempo Julia = 5.151990 segundos
+OMPD_CALC_TIME_SECONDS=5.151989937
+
+TGA_WRITE:
+  Graphics data saved as 'julia_set.tga'
+
+JULIA_SET. Finalizado
+
+ Performance counter stats for 'mpirun -np 4 ../ompd.out 1000 -0.85 0.0 2.0 2000' (5 runs):
+
+         20,913.00 msec task-clock                #    3.657 CPUs utilized            ( +-  0.15% )
+             7,226      context-switches          #  345.237 /sec                     ( +-  2.61% )
+                96      cpu-migrations            #    4.587 /sec                     ( +-  0.77% )
+            18,605      page-faults               #  888.893 /sec                     ( +-  0.03% )
+    65,316,451,058      cycles                    #    3.121 GHz                      ( +-  0.07% )
+    15,856,934,059      instructions              #    0.24  insn per cycle           ( +-  0.97% )
+     2,850,102,539      branches                  #  136.170 M/sec                    ( +-  1.32% )
+         3,803,252      branch-misses             #    0.14% of all branches          ( +-  3.87% )
+
+           5.71816 +- 0.00805 seconds time elapsed  ( +-  0.14% )
+

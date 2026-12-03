@@ -1,0 +1,149 @@
+
+MANDELBROT
+  C version
+
+  Create an ASCII PPM image of the Mandelbrot set.
+
+  For each point C = X + i*Y
+  with X range [-2.250000,1.250000]
+  and  Y range [-1.750000,1.750000]
+  carry out 8000 iterations of the map
+  Z(n+1) = Z(n)^2 + C.
+  If the iterates stay bounded (norm less than 2)
+  then C is taken to be a member of the set.
+
+  An ASCII PPM image of the set is created using
+    N = 2048 pixels in the X direction and
+    N = 2048 pixels in the Y direction.
+c_max 7965
+
+ Tiempo Mandelbrot = 1.906282 seconds
+OMPD_CALC_TIME_SECONDS=1.906281952
+
+  ASCII PPM image data stored in "mandelbrot.ppm".
+
+MANDELBROT
+  Normal end of execution.
+
+
+MANDELBROT
+  C version
+
+  Create an ASCII PPM image of the Mandelbrot set.
+
+  For each point C = X + i*Y
+  with X range [-2.250000,1.250000]
+  and  Y range [-1.750000,1.750000]
+  carry out 8000 iterations of the map
+  Z(n+1) = Z(n)^2 + C.
+  If the iterates stay bounded (norm less than 2)
+  then C is taken to be a member of the set.
+
+  An ASCII PPM image of the set is created using
+    N = 2048 pixels in the X direction and
+    N = 2048 pixels in the Y direction.
+c_max 7965
+
+ Tiempo Mandelbrot = 1.921439 seconds
+OMPD_CALC_TIME_SECONDS=1.921438676
+
+  ASCII PPM image data stored in "mandelbrot.ppm".
+
+MANDELBROT
+  Normal end of execution.
+
+
+MANDELBROT
+  C version
+
+  Create an ASCII PPM image of the Mandelbrot set.
+
+  For each point C = X + i*Y
+  with X range [-2.250000,1.250000]
+  and  Y range [-1.750000,1.750000]
+  carry out 8000 iterations of the map
+  Z(n+1) = Z(n)^2 + C.
+  If the iterates stay bounded (norm less than 2)
+  then C is taken to be a member of the set.
+
+  An ASCII PPM image of the set is created using
+    N = 2048 pixels in the X direction and
+    N = 2048 pixels in the Y direction.
+c_max 7965
+
+ Tiempo Mandelbrot = 1.918769 seconds
+OMPD_CALC_TIME_SECONDS=1.918769020
+
+  ASCII PPM image data stored in "mandelbrot.ppm".
+
+MANDELBROT
+  Normal end of execution.
+
+
+MANDELBROT
+  C version
+
+  Create an ASCII PPM image of the Mandelbrot set.
+
+  For each point C = X + i*Y
+  with X range [-2.250000,1.250000]
+  and  Y range [-1.750000,1.750000]
+  carry out 8000 iterations of the map
+  Z(n+1) = Z(n)^2 + C.
+  If the iterates stay bounded (norm less than 2)
+  then C is taken to be a member of the set.
+
+  An ASCII PPM image of the set is created using
+    N = 2048 pixels in the X direction and
+    N = 2048 pixels in the Y direction.
+c_max 7965
+
+ Tiempo Mandelbrot = 1.916755 seconds
+OMPD_CALC_TIME_SECONDS=1.916755216
+
+  ASCII PPM image data stored in "mandelbrot.ppm".
+
+MANDELBROT
+  Normal end of execution.
+
+
+MANDELBROT
+  C version
+
+  Create an ASCII PPM image of the Mandelbrot set.
+
+  For each point C = X + i*Y
+  with X range [-2.250000,1.250000]
+  and  Y range [-1.750000,1.750000]
+  carry out 8000 iterations of the map
+  Z(n+1) = Z(n)^2 + C.
+  If the iterates stay bounded (norm less than 2)
+  then C is taken to be a member of the set.
+
+  An ASCII PPM image of the set is created using
+    N = 2048 pixels in the X direction and
+    N = 2048 pixels in the Y direction.
+c_max 7965
+
+ Tiempo Mandelbrot = 1.922604 seconds
+OMPD_CALC_TIME_SECONDS=1.922603671
+
+  ASCII PPM image data stored in "mandelbrot.ppm".
+
+MANDELBROT
+  Normal end of execution.
+
+
+ Performance counter stats for '../openmp.out' (5 runs):
+
+         21,225.49 msec task-clock                #   11.029 CPUs utilized            ( +-  0.15% )
+             2,132      context-switches          #  100.093 /sec                     ( +-  0.35% )
+               328      cpu-migrations            #   15.399 /sec                     ( +-  1.95% )
+            18,623      page-faults               #  874.312 /sec                     ( +-  0.08% )
+    54,336,773,176      cycles                    #    2.551 GHz                      ( +-  0.03% )
+    83,184,997,268      instructions              #    1.53  insn per cycle           ( +-  0.00% )
+    20,767,776,300      branches                  #  975.005 M/sec                    ( +-  0.00% )
+         1,334,140      branch-misses             #    0.01% of all branches          ( +-  0.46% )
+
+           1.92453 +- 0.00292 seconds time elapsed  ( +-  0.15% )
+

@@ -1,0 +1,8 @@
+JuliaSet: 1000, 1000, -0.850000, 0.000000, 2.000000, 2000
+Tiempo Julia = 5.150586 segundos
+OMPD_CALC_TIME_SECONDS=5.150585836
+
+TGA_WRITE:
+  Graphics data saved as 'julia_set.tga'
+
+JULIA_SET. Finalizado

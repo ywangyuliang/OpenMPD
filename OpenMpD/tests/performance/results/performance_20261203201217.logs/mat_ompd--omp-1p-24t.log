@@ -1,0 +1,39 @@
+Producto A(1536, 1536) x B(1536, 1536)
+Total time using ijk was 2.799302 seconds
+Total time using ikj was 0.252014 seconds
+OMPD_CALC_TIME_SECONDS=3.051316112
+Test Passed!!!
+Producto A(1536, 1536) x B(1536, 1536)
+Total time using ijk was 2.789559 seconds
+Total time using ikj was 0.248376 seconds
+OMPD_CALC_TIME_SECONDS=3.037934884
+Test Passed!!!
+Producto A(1536, 1536) x B(1536, 1536)
+Total time using ijk was 2.790636 seconds
+Total time using ikj was 0.249713 seconds
+OMPD_CALC_TIME_SECONDS=3.040349066
+Test Passed!!!
+Producto A(1536, 1536) x B(1536, 1536)
+Total time using ijk was 2.796936 seconds
+Total time using ikj was 0.248905 seconds
+OMPD_CALC_TIME_SECONDS=3.045841038
+Test Passed!!!
+Producto A(1536, 1536) x B(1536, 1536)
+Total time using ijk was 2.788699 seconds
+Total time using ikj was 0.251789 seconds
+OMPD_CALC_TIME_SECONDS=3.040487915
+Test Passed!!!
+
+ Performance counter stats for '../openmp.out 1536 1536 1536 1536' (5 runs):
+
+         72,706.03 msec task-clock                #   23.590 CPUs utilized            ( +-  0.07% )
+             6,864      context-switches          #   94.330 /sec                     ( +-  0.16% )
+                 7      cpu-migrations            #    0.096 /sec                     ( +- 31.10% )
+            55,939      page-faults               #  768.752 /sec                     ( +-  5.39% )
+   188,335,016,478      cycles                    #    2.588 GHz                      ( +-  0.06% )
+    55,043,162,948      instructions              #    0.29  insn per cycle           ( +-  0.04% )
+     7,396,865,793      branches                  #  101.653 M/sec                    ( +-  0.08% )
+         5,863,858      branch-misses             #    0.08% of all branches          ( +-  0.22% )
+
+           3.08211 +- 0.00276 seconds time elapsed  ( +-  0.09% )
+

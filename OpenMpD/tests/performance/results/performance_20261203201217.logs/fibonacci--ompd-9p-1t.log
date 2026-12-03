@@ -1,0 +1,39 @@
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+fibonacci(50) = 12586269025
+time: 5.639498 seconds
+OMPD_CALC_TIME_SECONDS=5.639497757
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+fibonacci(50) = 12586269025
+time: 5.675220 seconds
+OMPD_CALC_TIME_SECONDS=5.675220013
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+fibonacci(50) = 12586269025
+time: 5.701641 seconds
+OMPD_CALC_TIME_SECONDS=5.701641083
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+fibonacci(50) = 12586269025
+time: 5.618556 seconds
+OMPD_CALC_TIME_SECONDS=5.618556023
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+fibonacci(50) = 12586269025
+time: 5.287572 seconds
+OMPD_CALC_TIME_SECONDS=5.287571907
+
+ Performance counter stats for 'mpirun -np 9 ../ompd.out 50 30' (5 runs):
+
+         48,249.36 msec task-clock                #    7.759 CPUs utilized            ( +-  1.42% )
+            18,763      context-switches          #  368.310 /sec                     ( +-  0.76% )
+               212      cpu-migrations            #    4.161 /sec                     ( +-  5.60% )
+            72,930      page-faults               #    1.432 K/sec                    ( +-  0.05% )
+   130,601,692,212      cycles                    #    2.564 GHz                      ( +-  1.41% )
+   384,417,915,887      instructions              #    2.79  insn per cycle           ( +-  0.87% )
+    57,882,237,625      branches                  #    1.136 G/sec                    ( +-  1.24% )
+       190,803,313      branch-misses             #    0.31% of all branches          ( +-  2.12% )
+
+            6.2183 +- 0.0810 seconds time elapsed  ( +-  1.30% )
+

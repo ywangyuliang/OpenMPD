@@ -1,0 +1,44 @@
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+1073741823 num_steps, 0.00000000093132257548284 step size i: 4 size num_steps: 8
+Pi 3.14159265358979888915769, calc con 1073741823 pasos en 0.515450 segundos
+OMPD_CALC_TIME_SECONDS=0.515450001
+Pi es 3.14159265358979311599796, Error relativo 1.83765382e-13
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+1073741823 num_steps, 0.00000000093132257548284 step size i: 4 size num_steps: 8
+Pi 3.14159265358979888915769, calc con 1073741823 pasos en 0.579893 segundos
+OMPD_CALC_TIME_SECONDS=0.579892993
+Pi es 3.14159265358979311599796, Error relativo 1.83765382e-13
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+1073741823 num_steps, 0.00000000093132257548284 step size i: 4 size num_steps: 8
+Pi 3.14159265358979888915769, calc con 1073741823 pasos en 0.651856 segundos
+OMPD_CALC_TIME_SECONDS=0.651856005
+Pi es 3.14159265358979311599796, Error relativo 1.83765382e-13
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+1073741823 num_steps, 0.00000000093132257548284 step size i: 4 size num_steps: 8
+Pi 3.14159265358979888915769, calc con 1073741823 pasos en 0.543077 segundos
+OMPD_CALC_TIME_SECONDS=0.543076992
+Pi es 3.14159265358979311599796, Error relativo 1.83765382e-13
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+1073741823 num_steps, 0.00000000093132257548284 step size i: 4 size num_steps: 8
+Pi 3.14159265358979888915769, calc con 1073741823 pasos en 0.527908 segundos
+OMPD_CALC_TIME_SECONDS=0.527907968
+Pi es 3.14159265358979311599796, Error relativo 1.83765382e-13
+
+ Performance counter stats for 'mpirun -np 12 ../ompd.out 1' (5 runs):
+
+          6,882.79 msec task-clock                #    6.291 CPUs utilized            ( +-  1.65% )
+            18,867      context-switches          #    2.654 K/sec                    ( +-  6.09% )
+               326      cpu-migrations            #   45.861 /sec                     ( +-  3.22% )
+            25,444      page-faults               #    3.579 K/sec                    ( +-  0.07% )
+    16,998,840,763      cycles                    #    2.391 GHz                      ( +-  2.03% )
+    15,163,778,080      instructions              #    0.85  insn per cycle           ( +-  2.55% )
+     1,564,568,226      branches                  #  220.098 M/sec                    ( +-  5.51% )
+         6,704,755      branch-misses             #    0.39% of all branches          ( +-  0.73% )
+
+            1.0940 +- 0.0312 seconds time elapsed  ( +-  2.85% )
+

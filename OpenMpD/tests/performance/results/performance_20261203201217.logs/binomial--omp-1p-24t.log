@@ -1,0 +1,44 @@
+binomial(35, 17) = 4537567650
+threshold = 20
+expected = 4537567650
+correct = yes
+time: 1.135793 seconds
+OMPD_CALC_TIME_SECONDS=1.135793209
+binomial(35, 17) = 4537567650
+threshold = 20
+expected = 4537567650
+correct = yes
+time: 1.087928 seconds
+OMPD_CALC_TIME_SECONDS=1.087928057
+binomial(35, 17) = 4537567650
+threshold = 20
+expected = 4537567650
+correct = yes
+time: 1.105598 seconds
+OMPD_CALC_TIME_SECONDS=1.105598211
+binomial(35, 17) = 4537567650
+threshold = 20
+expected = 4537567650
+correct = yes
+time: 1.068477 seconds
+OMPD_CALC_TIME_SECONDS=1.068477154
+binomial(35, 17) = 4537567650
+threshold = 20
+expected = 4537567650
+correct = yes
+time: 1.058206 seconds
+OMPD_CALC_TIME_SECONDS=1.058205843
+
+ Performance counter stats for '../openmp.out 35 17 20' (5 runs):
+
+         14,170.80 msec task-clock                #   12.970 CPUs utilized            ( +-  1.58% )
+             1,429      context-switches          #  100.266 /sec                     ( +-  1.53% )
+               134      cpu-migrations            #    9.402 /sec                     ( +-  6.73% )
+               256      page-faults               #   17.962 /sec                     ( +-  2.43% )
+    36,977,337,177      cycles                    #    2.595 GHz                      ( +-  1.65% )
+   104,118,837,334      instructions              #    2.80  insn per cycle           ( +-  0.01% )
+    26,509,217,625      branches                  #    1.860 G/sec                    ( +-  0.01% )
+        85,176,745      branch-misses             #    0.32% of all branches          ( +-  7.52% )
+
+            1.0926 +- 0.0139 seconds time elapsed  ( +-  1.27% )
+

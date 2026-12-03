@@ -1,0 +1,229 @@
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+
+HEATED_PLATE <epsilon> <fichero-salida>
+  C/serie version
+  A program to solve for the steady state temperature distribution
+  over a rectangular plate.
+
+  Spatial grid of 500 by 500 points.
+The iteration will be repeated until the change is <= 0.001000
+  The steady state solution will be written to result.out
+
+  MEAN = 74.949900
+
+ Iteration  Change
+
+         1  18.7375
+         2  9.36874
+         4  4.09882
+         8  2.28958
+        16  1.1366
+        32  0.568201
+        64  0.282805
+       128  0.141777
+       256  0.070808
+       512  0.035427
+      1024  0.0177074
+      2048  0.00885567
+      4096  0.0044276
+      8192  0.00221017
+     16384  0.00104281
+
+     16955  0.00099998
+
+  Error tolerance achieved.
+
+ Tiempo version Secuencial = 1.47016 s
+OMPD_CALC_TIME_SECONDS=1.470156000
+
+ Solucion escrita en el fichero result.out
+
+HEATED_PLATE_Serie:
+  Normal end of execution.
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+
+HEATED_PLATE <epsilon> <fichero-salida>
+  C/serie version
+  A program to solve for the steady state temperature distribution
+  over a rectangular plate.
+
+  Spatial grid of 500 by 500 points.
+The iteration will be repeated until the change is <= 0.001000
+  The steady state solution will be written to result.out
+
+  MEAN = 74.949900
+
+ Iteration  Change
+
+         1  18.7375
+         2  9.36874
+         4  4.09882
+         8  2.28958
+        16  1.1366
+        32  0.568201
+        64  0.282805
+       128  0.141777
+       256  0.070808
+       512  0.035427
+      1024  0.0177074
+      2048  0.00885567
+      4096  0.0044276
+      8192  0.00221017
+     16384  0.00104281
+
+     16955  0.00099998
+
+  Error tolerance achieved.
+
+ Tiempo version Secuencial = 1.47071 s
+OMPD_CALC_TIME_SECONDS=1.470710000
+
+ Solucion escrita en el fichero result.out
+
+HEATED_PLATE_Serie:
+  Normal end of execution.
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+
+HEATED_PLATE <epsilon> <fichero-salida>
+  C/serie version
+  A program to solve for the steady state temperature distribution
+  over a rectangular plate.
+
+  Spatial grid of 500 by 500 points.
+The iteration will be repeated until the change is <= 0.001000
+  The steady state solution will be written to result.out
+
+  MEAN = 74.949900
+
+ Iteration  Change
+
+         1  18.7375
+         2  9.36874
+         4  4.09882
+         8  2.28958
+        16  1.1366
+        32  0.568201
+        64  0.282805
+       128  0.141777
+       256  0.070808
+       512  0.035427
+      1024  0.0177074
+      2048  0.00885567
+      4096  0.0044276
+      8192  0.00221017
+     16384  0.00104281
+
+     16955  0.00099998
+
+  Error tolerance achieved.
+
+ Tiempo version Secuencial = 1.46302 s
+OMPD_CALC_TIME_SECONDS=1.463020000
+
+ Solucion escrita en el fichero result.out
+
+HEATED_PLATE_Serie:
+  Normal end of execution.
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+
+HEATED_PLATE <epsilon> <fichero-salida>
+  C/serie version
+  A program to solve for the steady state temperature distribution
+  over a rectangular plate.
+
+  Spatial grid of 500 by 500 points.
+The iteration will be repeated until the change is <= 0.001000
+  The steady state solution will be written to result.out
+
+  MEAN = 74.949900
+
+ Iteration  Change
+
+         1  18.7375
+         2  9.36874
+         4  4.09882
+         8  2.28958
+        16  1.1366
+        32  0.568201
+        64  0.282805
+       128  0.141777
+       256  0.070808
+       512  0.035427
+      1024  0.0177074
+      2048  0.00885567
+      4096  0.0044276
+      8192  0.00221017
+     16384  0.00104281
+
+     16955  0.00099998
+
+  Error tolerance achieved.
+
+ Tiempo version Secuencial = 1.46415 s
+OMPD_CALC_TIME_SECONDS=1.464147000
+
+ Solucion escrita en el fichero result.out
+
+HEATED_PLATE_Serie:
+  Normal end of execution.
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+
+HEATED_PLATE <epsilon> <fichero-salida>
+  C/serie version
+  A program to solve for the steady state temperature distribution
+  over a rectangular plate.
+
+  Spatial grid of 500 by 500 points.
+The iteration will be repeated until the change is <= 0.001000
+  The steady state solution will be written to result.out
+
+  MEAN = 74.949900
+
+ Iteration  Change
+
+         1  18.7375
+         2  9.36874
+         4  4.09882
+         8  2.28958
+        16  1.1366
+        32  0.568201
+        64  0.282805
+       128  0.141777
+       256  0.070808
+       512  0.035427
+      1024  0.0177074
+      2048  0.00885567
+      4096  0.0044276
+      8192  0.00221017
+     16384  0.00104281
+
+     16955  0.00099998
+
+  Error tolerance achieved.
+
+ Tiempo version Secuencial = 1.47715 s
+OMPD_CALC_TIME_SECONDS=1.477149000
+
+ Solucion escrita en el fichero result.out
+
+HEATED_PLATE_Serie:
+  Normal end of execution.
+
+ Performance counter stats for 'mpirun --use-hwthread-cpus -np 24 ../ompd.out 0.001 result.out' (5 runs):
+
+         37,319.64 msec task-clock                #   16.427 CPUs utilized            ( +-  0.16% )
+            62,299      context-switches          #    1.677 K/sec                    ( +-  0.60% )
+             4,938      cpu-migrations            #  132.959 /sec                     ( +-  0.79% )
+            87,068      page-faults               #    2.344 K/sec                    ( +-  0.02% )
+    95,677,169,582      cycles                    #    2.576 GHz                      ( +-  0.16% )
+   105,878,552,806      instructions              #    1.11  insn per cycle           ( +-  0.25% )
+    16,717,942,247      branches                  #  450.143 M/sec                    ( +-  0.32% )
+        37,817,020      branch-misses             #    0.23% of all branches          ( +-  0.38% )
+
+           2.27189 +- 0.00810 seconds time elapsed  ( +-  0.36% )
+

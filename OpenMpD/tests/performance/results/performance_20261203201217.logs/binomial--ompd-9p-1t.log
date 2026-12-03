@@ -1,0 +1,49 @@
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+binomial(35, 17) = 4537567650
+expected = 4537567650
+correct = yes
+time: 1.667989 seconds
+OMPD_CALC_TIME_SECONDS=1.667989016
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+binomial(35, 17) = 4537567650
+expected = 4537567650
+correct = yes
+time: 1.675738 seconds
+OMPD_CALC_TIME_SECONDS=1.675737977
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+binomial(35, 17) = 4537567650
+expected = 4537567650
+correct = yes
+time: 1.677097 seconds
+OMPD_CALC_TIME_SECONDS=1.677096963
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+binomial(35, 17) = 4537567650
+expected = 4537567650
+correct = yes
+time: 1.697468 seconds
+OMPD_CALC_TIME_SECONDS=1.697468042
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+binomial(35, 17) = 4537567650
+expected = 4537567650
+correct = yes
+time: 1.585658 seconds
+OMPD_CALC_TIME_SECONDS=1.585658073
+
+ Performance counter stats for 'mpirun -np 9 ../ompd.out 35 17 20' (5 runs):
+
+         15,118.82 msec task-clock                #    6.392 CPUs utilized            ( +-  1.14% )
+            17,618      context-switches          #    1.116 K/sec                    ( +-  0.71% )
+               184      cpu-migrations            #   11.658 /sec                     ( +- 12.56% )
+            98,247      page-faults               #    6.225 K/sec                    ( +-  0.11% )
+    40,169,833,706      cycles                    #    2.545 GHz                      ( +-  1.23% )
+   123,505,096,473      instructions              #    2.94  insn per cycle           ( +-  0.93% )
+    30,233,149,864      branches                  #    1.915 G/sec                    ( +-  0.81% )
+       105,422,364      branch-misses             #    0.34% of all branches          ( +-  1.34% )
+
+            2.3654 +- 0.0244 seconds time elapsed  ( +-  1.03% )
+

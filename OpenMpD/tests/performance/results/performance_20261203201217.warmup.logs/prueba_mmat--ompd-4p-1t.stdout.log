@@ -1,0 +1,5 @@
+Producto A(1536, 1536) x B(1536, 1536)
+Total time using ijk was 6.754351 seconds
+Total time using ikj was 0.644112 seconds
+OMPD_CALC_TIME_SECONDS=7.398463130
+Test Passed!!!

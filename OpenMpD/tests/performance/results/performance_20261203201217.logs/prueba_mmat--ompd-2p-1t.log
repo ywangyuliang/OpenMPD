@@ -1,0 +1,49 @@
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Producto A(1536, 1536) x B(1536, 1536)
+Total time using ijk was 13.535725 seconds
+Total time using ikj was 1.287355 seconds
+OMPD_CALC_TIME_SECONDS=14.823079586
+Test Passed!!!
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Producto A(1536, 1536) x B(1536, 1536)
+Total time using ijk was 13.565093 seconds
+Total time using ikj was 1.278060 seconds
+OMPD_CALC_TIME_SECONDS=14.843153000
+Test Passed!!!
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Producto A(1536, 1536) x B(1536, 1536)
+Total time using ijk was 13.531597 seconds
+Total time using ikj was 1.277620 seconds
+OMPD_CALC_TIME_SECONDS=14.809217095
+Test Passed!!!
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Producto A(1536, 1536) x B(1536, 1536)
+Total time using ijk was 13.509959 seconds
+Total time using ikj was 1.276973 seconds
+OMPD_CALC_TIME_SECONDS=14.786932230
+Test Passed!!!
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Producto A(1536, 1536) x B(1536, 1536)
+Total time using ijk was 13.519024 seconds
+Total time using ikj was 1.266715 seconds
+OMPD_CALC_TIME_SECONDS=14.785738945
+Test Passed!!!
+
+ Performance counter stats for 'mpirun -np 2 ../ompd.out 1536 1536 1536 1536' (5 runs):
+
+         29,857.58 msec task-clock                #    1.940 CPUs utilized            ( +-  0.06% )
+             5,621      context-switches          #  187.996 /sec                     ( +-  0.24% )
+               273      cpu-migrations            #    9.131 /sec                     ( +- 12.21% )
+            71,801      page-faults               #    2.401 K/sec                    ( +-  0.76% )
+    92,988,961,484      cycles                    #    3.110 GHz                      ( +-  0.05% )
+    53,870,984,383      instructions              #    0.58  insn per cycle           ( +-  0.41% )
+     7,884,262,689      branches                  #  263.691 M/sec                    ( +-  0.58% )
+         9,806,088      branch-misses             #    0.13% of all branches          ( +-  2.61% )
+
+          15.39352 +- 0.00404 seconds time elapsed  ( +-  0.03% )
+

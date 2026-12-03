@@ -1,0 +1,59 @@
+Simpson integral of sin(x) in [0, pi]
+eps = 1.000000000000e-08
+depth = 20
+thresh = 10
+result = 1.999999999997953
+expected = 2.000000000000000
+error = 2.047251257409e-12
+time: 0.001443 seconds
+OMPD_CALC_TIME_SECONDS=0.001442909
+Simpson integral of sin(x) in [0, pi]
+eps = 1.000000000000e-08
+depth = 20
+thresh = 10
+result = 1.999999999997953
+expected = 2.000000000000000
+error = 2.047251257409e-12
+time: 0.001093 seconds
+OMPD_CALC_TIME_SECONDS=0.001092911
+Simpson integral of sin(x) in [0, pi]
+eps = 1.000000000000e-08
+depth = 20
+thresh = 10
+result = 1.999999999997953
+expected = 2.000000000000000
+error = 2.047251257409e-12
+time: 0.000884 seconds
+OMPD_CALC_TIME_SECONDS=0.000883818
+Simpson integral of sin(x) in [0, pi]
+eps = 1.000000000000e-08
+depth = 20
+thresh = 10
+result = 1.999999999997953
+expected = 2.000000000000000
+error = 2.047251257409e-12
+time: 0.001039 seconds
+OMPD_CALC_TIME_SECONDS=0.001039028
+Simpson integral of sin(x) in [0, pi]
+eps = 1.000000000000e-08
+depth = 20
+thresh = 10
+result = 1.999999999997953
+expected = 2.000000000000000
+error = 2.047251257409e-12
+time: 0.001021 seconds
+OMPD_CALC_TIME_SECONDS=0.001021147
+
+ Performance counter stats for '../openmp.out 1e-8 20 10' (5 runs):
+
+              9.91 msec task-clock                #    3.639 CPUs utilized            ( +-  9.24% )
+                16      context-switches          #    1.479 K/sec                    ( +-  6.56% )
+                 2      cpu-migrations            #  184.854 /sec                     ( +- 20.00% )
+               131      page-faults               #   12.108 K/sec                    ( +-  0.64% )
+        17,134,135      cycles                    #    1.584 GHz                      ( +-  3.88% )
+         7,875,878      instructions              #    0.49  insn per cycle           ( +-  4.53% )
+         2,032,279      branches                  #  187.837 M/sec                    ( +-  5.04% )
+            18,539      branch-misses             #    0.99% of all branches          ( +-  5.08% )
+
+          0.002723 +- 0.000243 seconds time elapsed  ( +-  8.94% )
+

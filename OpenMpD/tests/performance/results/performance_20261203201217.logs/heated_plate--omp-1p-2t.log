@@ -1,0 +1,219 @@
+
+HEATED_PLATE <epsilon> <fichero-salida>
+  C/serie version
+  A program to solve for the steady state temperature distribution
+  over a rectangular plate.
+
+  Spatial grid of 500 by 500 points.
+The iteration will be repeated until the change is <= 0.001000
+  The steady state solution will be written to result.out
+
+  MEAN = 74.949900
+
+ Iteration  Change
+
+         1  18.7375
+         2  9.36874
+         4  4.09882
+         8  2.28958
+        16  1.1366
+        32  0.568201
+        64  0.282805
+       128  0.141777
+       256  0.070808
+       512  0.035427
+      1024  0.0177074
+      2048  0.00885567
+      4096  0.0044276
+      8192  0.00221017
+     16384  0.00104281
+
+     16955  0.00099998
+
+  Error tolerance achieved.
+
+ Tiempo version Secuencial = 5.25998 s
+OMPD_CALC_TIME_SECONDS=5.259978517
+
+ Solucion escrita en el fichero result.out
+
+HEATED_PLATE_Serie:
+  Normal end of execution.
+
+HEATED_PLATE <epsilon> <fichero-salida>
+  C/serie version
+  A program to solve for the steady state temperature distribution
+  over a rectangular plate.
+
+  Spatial grid of 500 by 500 points.
+The iteration will be repeated until the change is <= 0.001000
+  The steady state solution will be written to result.out
+
+  MEAN = 74.949900
+
+ Iteration  Change
+
+         1  18.7375
+         2  9.36874
+         4  4.09882
+         8  2.28958
+        16  1.1366
+        32  0.568201
+        64  0.282805
+       128  0.141777
+       256  0.070808
+       512  0.035427
+      1024  0.0177074
+      2048  0.00885567
+      4096  0.0044276
+      8192  0.00221017
+     16384  0.00104281
+
+     16955  0.00099998
+
+  Error tolerance achieved.
+
+ Tiempo version Secuencial = 5.11215 s
+OMPD_CALC_TIME_SECONDS=5.112151653
+
+ Solucion escrita en el fichero result.out
+
+HEATED_PLATE_Serie:
+  Normal end of execution.
+
+HEATED_PLATE <epsilon> <fichero-salida>
+  C/serie version
+  A program to solve for the steady state temperature distribution
+  over a rectangular plate.
+
+  Spatial grid of 500 by 500 points.
+The iteration will be repeated until the change is <= 0.001000
+  The steady state solution will be written to result.out
+
+  MEAN = 74.949900
+
+ Iteration  Change
+
+         1  18.7375
+         2  9.36874
+         4  4.09882
+         8  2.28958
+        16  1.1366
+        32  0.568201
+        64  0.282805
+       128  0.141777
+       256  0.070808
+       512  0.035427
+      1024  0.0177074
+      2048  0.00885567
+      4096  0.0044276
+      8192  0.00221017
+     16384  0.00104281
+
+     16955  0.00099998
+
+  Error tolerance achieved.
+
+ Tiempo version Secuencial = 5.0346 s
+OMPD_CALC_TIME_SECONDS=5.034595779
+
+ Solucion escrita en el fichero result.out
+
+HEATED_PLATE_Serie:
+  Normal end of execution.
+
+HEATED_PLATE <epsilon> <fichero-salida>
+  C/serie version
+  A program to solve for the steady state temperature distribution
+  over a rectangular plate.
+
+  Spatial grid of 500 by 500 points.
+The iteration will be repeated until the change is <= 0.001000
+  The steady state solution will be written to result.out
+
+  MEAN = 74.949900
+
+ Iteration  Change
+
+         1  18.7375
+         2  9.36874
+         4  4.09882
+         8  2.28958
+        16  1.1366
+        32  0.568201
+        64  0.282805
+       128  0.141777
+       256  0.070808
+       512  0.035427
+      1024  0.0177074
+      2048  0.00885567
+      4096  0.0044276
+      8192  0.00221017
+     16384  0.00104281
+
+     16955  0.00099998
+
+  Error tolerance achieved.
+
+ Tiempo version Secuencial = 5.09138 s
+OMPD_CALC_TIME_SECONDS=5.091375484
+
+ Solucion escrita en el fichero result.out
+
+HEATED_PLATE_Serie:
+  Normal end of execution.
+
+HEATED_PLATE <epsilon> <fichero-salida>
+  C/serie version
+  A program to solve for the steady state temperature distribution
+  over a rectangular plate.
+
+  Spatial grid of 500 by 500 points.
+The iteration will be repeated until the change is <= 0.001000
+  The steady state solution will be written to result.out
+
+  MEAN = 74.949900
+
+ Iteration  Change
+
+         1  18.7375
+         2  9.36874
+         4  4.09882
+         8  2.28958
+        16  1.1366
+        32  0.568201
+        64  0.282805
+       128  0.141777
+       256  0.070808
+       512  0.035427
+      1024  0.0177074
+      2048  0.00885567
+      4096  0.0044276
+      8192  0.00221017
+     16384  0.00104281
+
+     16955  0.00099998
+
+  Error tolerance achieved.
+
+ Tiempo version Secuencial = 5.11106 s
+OMPD_CALC_TIME_SECONDS=5.111055194
+
+ Solucion escrita en el fichero result.out
+
+HEATED_PLATE_Serie:
+  Normal end of execution.
+
+ Performance counter stats for '../openmp.out 0.001 result.out' (5 runs):
+
+         10,320.06 msec task-clock                #    1.972 CPUs utilized            ( +-  0.72% )
+             1,007      context-switches          #   97.354 /sec                     ( +-  1.39% )
+                 3      cpu-migrations            #    0.290 /sec                     ( +- 10.54% )
+             3,024      page-faults               #  292.351 /sec                     ( +-  6.54% )
+    32,310,577,450      cycles                    #    3.124 GHz                      ( +-  0.66% )
+    67,806,341,570      instructions              #    2.10  insn per cycle           ( +-  0.07% )
+     4,554,180,662      branches                  #  440.284 M/sec                    ( +-  0.28% )
+         9,841,783      branch-misses             #    0.22% of all branches          ( +-  0.19% )
+
+            5.2343 +- 0.0375 seconds time elapsed  ( +-  0.72% )
+

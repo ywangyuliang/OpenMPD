@@ -1,0 +1,39 @@
+Imagen leida: 512x512
+Filtro Sobel 3x3 completado en 0.631470 s
+OMPD_CALC_TIME_SECONDS=0.631470354
+Para visualizar:
+convert result.out result.out.png
+Imagen leida: 512x512
+Filtro Sobel 3x3 completado en 0.727498 s
+OMPD_CALC_TIME_SECONDS=0.727497732
+Para visualizar:
+convert result.out result.out.png
+Imagen leida: 512x512
+Filtro Sobel 3x3 completado en 0.643974 s
+OMPD_CALC_TIME_SECONDS=0.643973966
+Para visualizar:
+convert result.out result.out.png
+Imagen leida: 512x512
+Filtro Sobel 3x3 completado en 0.689463 s
+OMPD_CALC_TIME_SECONDS=0.689462545
+Para visualizar:
+convert result.out result.out.png
+Imagen leida: 512x512
+Filtro Sobel 3x3 completado en 0.687278 s
+OMPD_CALC_TIME_SECONDS=0.687277867
+Para visualizar:
+convert result.out result.out.png
+
+ Performance counter stats for '../openmp.out sobel 3 ../../../../../examples/halo/image_filters/lenna.pgm result.out 1000' (5 runs):
+
+          8,762.60 msec task-clock                #   11.917 CPUs utilized            ( +-  2.37% )
+            14,718      context-switches          #    1.707 K/sec                    ( +-  1.66% )
+               149      cpu-migrations            #   17.286 /sec                     ( +-  4.19% )
+               624      page-faults               #   72.393 /sec                     ( +-  0.08% )
+    22,327,390,742      cycles                    #    2.590 GHz                      ( +-  2.45% )
+    54,611,953,740      instructions              #    2.48  insn per cycle           ( +-  0.38% )
+     9,358,056,442      branches                  #    1.086 G/sec                    ( +-  0.64% )
+        83,275,419      branch-misses             #    0.89% of all branches          ( +-  0.03% )
+
+            0.7353 +- 0.0184 seconds time elapsed  ( +-  2.51% )
+

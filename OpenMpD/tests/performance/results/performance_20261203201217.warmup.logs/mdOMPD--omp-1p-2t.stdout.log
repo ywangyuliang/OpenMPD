@@ -1,0 +1,39 @@
+03 December 2026 09:03:06 PM
+
+MD
+  C version
+  A molecular dynamics program.
+
+  ND, the spatial dimension, is 3
+  NP, the number of particles in the simulation, is 800
+  STEP_NUM, the number of time steps, is 700
+  DT, the size of each time step, is 0.010000
+
+  At each step, we report the potential and kinetic energies.
+  The sum of these energies should be a constant.
+  As an accuracy check, we also print the relative error
+  in the total energy.
+
+      Step      Potential       Kinetic        (P+K-E0)/E0
+                Energy P        Energy K       Relative Energy Error
+
+         0   318750.371970        0.000000    0.000000e+00
+        70   317560.101824     1212.446205    6.957187e-05
+       140   316540.918278     2523.717522    9.859246e-04
+       210   316797.953011     2641.197712    2.160872e-03
+       280   315622.679296     4350.205300    3.835329e-03
+       350   316379.776692     4444.282174    6.505677e-03
+       420   317434.595812     3775.661660    7.717279e-03
+       490   318138.969097     3261.465526    8.313912e-03
+       560   318476.223663     3049.478273    8.706907e-03
+       630   318707.143453     2905.166725    8.978619e-03
+       700   318934.765019     2745.225577    9.190950e-03
+
+ Tiempo =  7.431539 segundos
+OMPD_CALC_TIME_SECONDS=7.431538559
+
+
+MD
+  Normal end of execution.
+
+03 December 2026 09:03:14 PM

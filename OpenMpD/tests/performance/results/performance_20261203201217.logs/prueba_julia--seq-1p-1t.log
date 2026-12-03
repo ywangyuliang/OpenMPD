@@ -1,0 +1,54 @@
+JuliaSet: 1000, 1000, -0.850000, 0.000000, 2.000000, 2000
+Tiempo Julia = 20.070009 segundos
+OMPD_CALC_TIME_SECONDS=20.070009232
+
+TGA_WRITE:
+  Graphics data saved as 'julia_set.tga'
+
+JULIA_SET. Finalizado
+JuliaSet: 1000, 1000, -0.850000, 0.000000, 2.000000, 2000
+Tiempo Julia = 20.074257 segundos
+OMPD_CALC_TIME_SECONDS=20.074256897
+
+TGA_WRITE:
+  Graphics data saved as 'julia_set.tga'
+
+JULIA_SET. Finalizado
+JuliaSet: 1000, 1000, -0.850000, 0.000000, 2.000000, 2000
+Tiempo Julia = 20.080561 segundos
+OMPD_CALC_TIME_SECONDS=20.080560684
+
+TGA_WRITE:
+  Graphics data saved as 'julia_set.tga'
+
+JULIA_SET. Finalizado
+JuliaSet: 1000, 1000, -0.850000, 0.000000, 2.000000, 2000
+Tiempo Julia = 20.071136 segundos
+OMPD_CALC_TIME_SECONDS=20.071136475
+
+TGA_WRITE:
+  Graphics data saved as 'julia_set.tga'
+
+JULIA_SET. Finalizado
+JuliaSet: 1000, 1000, -0.850000, 0.000000, 2.000000, 2000
+Tiempo Julia = 20.070805 segundos
+OMPD_CALC_TIME_SECONDS=20.070804596
+
+TGA_WRITE:
+  Graphics data saved as 'julia_set.tga'
+
+JULIA_SET. Finalizado
+
+ Performance counter stats for '../sequential.out 1000 -0.85 0.0 2.0 2000' (5 runs):
+
+         20,066.05 msec task-clock                #    0.999 CPUs utilized            ( +-  0.01% )
+             1,907      context-switches          #   95.023 /sec                     ( +-  0.32% )
+                 3      cpu-migrations            #    0.149 /sec                     ( +- 17.00% )
+               808      page-faults               #   40.262 /sec                     ( +-  0.08% )
+    63,907,242,755      cycles                    #    3.184 GHz                      ( +-  0.00% )
+    13,253,111,944      instructions              #    0.21  insn per cycle           ( +-  0.00% )
+     2,283,159,594      branches                  #  113.767 M/sec                    ( +-  0.00% )
+           327,712      branch-misses             #    0.01% of all branches          ( +-  3.26% )
+
+          20.07730 +- 0.00192 seconds time elapsed  ( +-  0.01% )
+

@@ -1,0 +1,54 @@
+JuliaSet: 1000, 1000, -0.850000, 0.000000, 2.000000, 2000
+Tiempo Julia = 2.943654 segundos
+OMPD_CALC_TIME_SECONDS=2.943653542
+
+TGA_WRITE:
+  Graphics data saved as 'julia_set.tga'
+
+JULIA_SET. Finalizado
+JuliaSet: 1000, 1000, -0.850000, 0.000000, 2.000000, 2000
+Tiempo Julia = 2.927754 segundos
+OMPD_CALC_TIME_SECONDS=2.927753846
+
+TGA_WRITE:
+  Graphics data saved as 'julia_set.tga'
+
+JULIA_SET. Finalizado
+JuliaSet: 1000, 1000, -0.850000, 0.000000, 2.000000, 2000
+Tiempo Julia = 2.923074 segundos
+OMPD_CALC_TIME_SECONDS=2.923073696
+
+TGA_WRITE:
+  Graphics data saved as 'julia_set.tga'
+
+JULIA_SET. Finalizado
+JuliaSet: 1000, 1000, -0.850000, 0.000000, 2.000000, 2000
+Tiempo Julia = 2.943691 segundos
+OMPD_CALC_TIME_SECONDS=2.943690586
+
+TGA_WRITE:
+  Graphics data saved as 'julia_set.tga'
+
+JULIA_SET. Finalizado
+JuliaSet: 1000, 1000, -0.850000, 0.000000, 2.000000, 2000
+Tiempo Julia = 2.918201 segundos
+OMPD_CALC_TIME_SECONDS=2.918200659
+
+TGA_WRITE:
+  Graphics data saved as 'julia_set.tga'
+
+JULIA_SET. Finalizado
+
+ Performance counter stats for '../openmp.out 1000 -0.85 0.0 2.0 2000' (5 runs):
+
+         23,078.43 msec task-clock                #    7.859 CPUs utilized            ( +-  0.11% )
+             2,229      context-switches          #   96.315 /sec                     ( +-  0.58% )
+                 8      cpu-migrations            #    0.346 /sec                     ( +- 87.02% )
+             1,129      page-faults               #   48.784 /sec                     ( +-  0.63% )
+    64,040,567,852      cycles                    #    2.767 GHz                      ( +-  0.00% )
+    13,289,209,232      instructions              #    0.21  insn per cycle           ( +-  0.00% )
+     2,293,224,513      branches                  #   99.090 M/sec                    ( +-  0.00% )
+           398,262      branch-misses             #    0.02% of all branches          ( +-  1.94% )
+
+           2.93653 +- 0.00534 seconds time elapsed  ( +-  0.18% )
+

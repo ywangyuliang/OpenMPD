@@ -1,0 +1,59 @@
+Simpson integral of sin(x) in [0, pi]
+eps = 1.000000000000e-08
+depth = 20
+thresh = 10
+result = 1.999999999997953
+expected = 2.000000000000000
+error = 2.047251257409e-12
+time: 0.000584 seconds
+OMPD_CALC_TIME_SECONDS=0.000584126
+Simpson integral of sin(x) in [0, pi]
+eps = 1.000000000000e-08
+depth = 20
+thresh = 10
+result = 1.999999999997953
+expected = 2.000000000000000
+error = 2.047251257409e-12
+time: 0.000538 seconds
+OMPD_CALC_TIME_SECONDS=0.000537872
+Simpson integral of sin(x) in [0, pi]
+eps = 1.000000000000e-08
+depth = 20
+thresh = 10
+result = 1.999999999997953
+expected = 2.000000000000000
+error = 2.047251257409e-12
+time: 0.000461 seconds
+OMPD_CALC_TIME_SECONDS=0.000461102
+Simpson integral of sin(x) in [0, pi]
+eps = 1.000000000000e-08
+depth = 20
+thresh = 10
+result = 1.999999999997953
+expected = 2.000000000000000
+error = 2.047251257409e-12
+time: 0.000394 seconds
+OMPD_CALC_TIME_SECONDS=0.000394106
+Simpson integral of sin(x) in [0, pi]
+eps = 1.000000000000e-08
+depth = 20
+thresh = 10
+result = 1.999999999997953
+expected = 2.000000000000000
+error = 2.047251257409e-12
+time: 0.000565 seconds
+OMPD_CALC_TIME_SECONDS=0.000565052
+
+ Performance counter stats for '../openmp.out 1e-8 20 10' (5 runs):
+
+              3.05 msec task-clock                #    1.418 CPUs utilized            ( +-  6.54% )
+                 5      context-switches          #    1.843 K/sec                    ( +- 16.00% )
+                 0      cpu-migrations            #    0.000 /sec                   
+               105      page-faults               #   38.699 K/sec                    ( +-  0.77% )
+         3,790,128      cycles                    #    1.397 GHz                      ( +-  3.10% )
+         2,184,915      instructions              #    0.64  insn per cycle           ( +-  2.60% )
+           498,836      branches                  #  183.852 M/sec                    ( +-  3.05% )
+            12,431      branch-misses             #    2.76% of all branches          ( +-  4.18% )
+
+          0.002154 +- 0.000150 seconds time elapsed  ( +-  6.96% )
+

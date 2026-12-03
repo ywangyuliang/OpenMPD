@@ -1,0 +1,34 @@
+1073741823 num_steps, 0.00000000093132257548284 step size i: 4 size num_steps: 4
+Pi 3.14159265358979622462243, calc con 1073741823 pasos en 0.364943 segundos
+OMPD_CALC_TIME_SECONDS=0.364943027
+Pi es 3.14159265358979311599796, Error relativo 9.89505901e-14
+1073741823 num_steps, 0.00000000093132257548284 step size i: 4 size num_steps: 4
+Pi 3.14159265358979622462243, calc con 1073741823 pasos en 0.347575 segundos
+OMPD_CALC_TIME_SECONDS=0.347575009
+Pi es 3.14159265358979311599796, Error relativo 9.89505901e-14
+1073741823 num_steps, 0.00000000093132257548284 step size i: 4 size num_steps: 4
+Pi 3.14159265358979622462243, calc con 1073741823 pasos en 0.355726 segundos
+OMPD_CALC_TIME_SECONDS=0.355726004
+Pi es 3.14159265358979311599796, Error relativo 9.89505901e-14
+1073741823 num_steps, 0.00000000093132257548284 step size i: 4 size num_steps: 4
+Pi 3.14159265358979578053322, calc con 1073741823 pasos en 0.349157 segundos
+OMPD_CALC_TIME_SECONDS=0.349157006
+Pi es 3.14159265358979311599796, Error relativo 8.48147915e-14
+1073741823 num_steps, 0.00000000093132257548284 step size i: 4 size num_steps: 4
+Pi 3.14159265358979622462243, calc con 1073741823 pasos en 0.350083 segundos
+OMPD_CALC_TIME_SECONDS=0.350082994
+Pi es 3.14159265358979311599796, Error relativo 9.89505901e-14
+
+ Performance counter stats for '../openmp.out 1' (5 runs):
+
+          2,758.77 msec task-clock                #    7.768 CPUs utilized            ( +-  0.33% )
+               263      context-switches          #   95.069 /sec                     ( +-  0.88% )
+                 2      cpu-migrations            #    0.723 /sec                     ( +-104.16% )
+                90      page-faults               #   32.533 /sec                     ( +-  0.65% )
+     7,566,110,895      cycles                    #    2.735 GHz                      ( +-  0.01% )
+     8,074,759,715      instructions              #    1.07  insn per cycle           ( +-  0.00% )
+       274,148,975      branches                  #   99.099 M/sec                    ( +-  0.01% )
+            38,027      branch-misses             #    0.01% of all branches          ( +-  0.91% )
+
+           0.35513 +- 0.00318 seconds time elapsed  ( +-  0.90% )
+

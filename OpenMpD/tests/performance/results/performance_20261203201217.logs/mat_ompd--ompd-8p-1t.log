@@ -1,0 +1,44 @@
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Total time using ijk was 3.898033 seconds
+Total time using ikj was 0.392582 seconds
+OMPD_CALC_TIME_SECONDS=4.290614903
+Test Passed!!!
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Total time using ijk was 3.953506 seconds
+Total time using ikj was 0.392624 seconds
+OMPD_CALC_TIME_SECONDS=4.346129984
+Test Passed!!!
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Total time using ijk was 3.924318 seconds
+Total time using ikj was 0.391936 seconds
+OMPD_CALC_TIME_SECONDS=4.316254079
+Test Passed!!!
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Total time using ijk was 3.910644 seconds
+Total time using ikj was 0.392333 seconds
+OMPD_CALC_TIME_SECONDS=4.302977055
+Test Passed!!!
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Total time using ijk was 3.871537 seconds
+Total time using ikj was 0.392243 seconds
+OMPD_CALC_TIME_SECONDS=4.263779968
+Test Passed!!!
+
+ Performance counter stats for 'mpirun -np 8 ../ompd.out 1536 1536 1536 1536' (5 runs):
+
+         34,844.76 msec task-clock                #    7.095 CPUs utilized            ( +-  0.28% )
+            13,893      context-switches          #  395.465 /sec                     ( +-  0.47% )
+               160      cpu-migrations            #    4.554 /sec                     ( +-  7.02% )
+           117,432      page-faults               #    3.343 K/sec                    ( +-  0.01% )
+    96,051,791,865      cycles                    #    2.734 GHz                      ( +-  0.19% )
+    62,611,968,193      instructions              #    0.65  insn per cycle           ( +-  0.95% )
+     8,960,220,404      branches                  #  255.053 M/sec                    ( +-  1.35% )
+        15,411,634      branch-misses             #    0.17% of all branches          ( +-  4.17% )
+
+            4.9111 +- 0.0129 seconds time elapsed  ( +-  0.26% )
+

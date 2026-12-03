@@ -1,0 +1,5 @@
+Imagen leida: 512x512
+Filtro Sobel 3x3 completado en 1.228990 s
+OMPD_CALC_TIME_SECONDS=1.228990170
+Para visualizar:
+convert result.out result.out.png

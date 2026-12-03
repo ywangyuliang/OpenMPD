@@ -1,0 +1,64 @@
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+JuliaSet: 1000, 1000, -0.850000, 0.000000, 2.000000, 2000
+Tiempo Julia = 1.173442 segundos
+OMPD_CALC_TIME_SECONDS=1.173442006
+
+TGA_WRITE:
+  Graphics data saved as 'julia_set.tga'
+
+JULIA_SET. Finalizado
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+JuliaSet: 1000, 1000, -0.850000, 0.000000, 2.000000, 2000
+Tiempo Julia = 1.173681 segundos
+OMPD_CALC_TIME_SECONDS=1.173681021
+
+TGA_WRITE:
+  Graphics data saved as 'julia_set.tga'
+
+JULIA_SET. Finalizado
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+JuliaSet: 1000, 1000, -0.850000, 0.000000, 2.000000, 2000
+Tiempo Julia = 1.175998 segundos
+OMPD_CALC_TIME_SECONDS=1.175997972
+
+TGA_WRITE:
+  Graphics data saved as 'julia_set.tga'
+
+JULIA_SET. Finalizado
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+JuliaSet: 1000, 1000, -0.850000, 0.000000, 2.000000, 2000
+Tiempo Julia = 1.173060 segundos
+OMPD_CALC_TIME_SECONDS=1.173060060
+
+TGA_WRITE:
+  Graphics data saved as 'julia_set.tga'
+
+JULIA_SET. Finalizado
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+JuliaSet: 1000, 1000, -0.850000, 0.000000, 2.000000, 2000
+Tiempo Julia = 1.172720 segundos
+OMPD_CALC_TIME_SECONDS=1.172719955
+
+TGA_WRITE:
+  Graphics data saved as 'julia_set.tga'
+
+JULIA_SET. Finalizado
+
+ Performance counter stats for 'mpirun --use-hwthread-cpus -np 24 ../ompd.out 1000 -0.85 0.0 2.0 2000' (5 runs):
+
+         29,389.03 msec task-clock                #   16.086 CPUs utilized            ( +-  0.03% )
+            45,101      context-switches          #    1.534 K/sec                    ( +-  0.78% )
+             4,951      cpu-migrations            #  168.348 /sec                     ( +-  0.38% )
+            66,452      page-faults               #    2.260 K/sec                    ( +-  0.04% )
+    75,333,931,881      cycles                    #    2.562 GHz                      ( +-  0.02% )
+    16,537,898,183      instructions              #    0.22  insn per cycle           ( +-  0.19% )
+     2,980,053,612      branches                  #  101.330 M/sec                    ( +-  0.24% )
+        13,925,256      branch-misses             #    0.47% of all branches          ( +-  0.11% )
+
+            1.8270 +- 0.0104 seconds time elapsed  ( +-  0.57% )
+

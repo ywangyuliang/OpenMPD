@@ -1,0 +1,69 @@
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Simpson integral of sin(x) in [0, pi]
+eps = 1.000000000000e-08
+depth = 20
+thresh = 10
+result = 1.999999999997953
+expected = 2.000000000000000
+error = 2.047251257409e-12
+time: 0.002216 seconds
+OMPD_CALC_TIME_SECONDS=0.002216000
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Simpson integral of sin(x) in [0, pi]
+eps = 1.000000000000e-08
+depth = 20
+thresh = 10
+result = 1.999999999997953
+expected = 2.000000000000000
+error = 2.047251257409e-12
+time: 0.001588 seconds
+OMPD_CALC_TIME_SECONDS=0.001588000
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Simpson integral of sin(x) in [0, pi]
+eps = 1.000000000000e-08
+depth = 20
+thresh = 10
+result = 1.999999999997953
+expected = 2.000000000000000
+error = 2.047251257409e-12
+time: 0.002815 seconds
+OMPD_CALC_TIME_SECONDS=0.002815000
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Simpson integral of sin(x) in [0, pi]
+eps = 1.000000000000e-08
+depth = 20
+thresh = 10
+result = 1.999999999997953
+expected = 2.000000000000000
+error = 2.047251257409e-12
+time: 0.002008 seconds
+OMPD_CALC_TIME_SECONDS=0.002008000
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Simpson integral of sin(x) in [0, pi]
+eps = 1.000000000000e-08
+depth = 20
+thresh = 10
+result = 1.999999999997953
+expected = 2.000000000000000
+error = 2.047251257409e-12
+time: 0.001717 seconds
+OMPD_CALC_TIME_SECONDS=0.001717000
+
+ Performance counter stats for 'mpirun -np 9 ../ompd.out 1e-8 20 10' (5 runs):
+
+            648.59 msec task-clock                #    1.179 CPUs utilized            ( +-  1.30% )
+            11,640      context-switches          #   17.523 K/sec                    ( +-  1.16% )
+               203      cpu-migrations            #  305.607 /sec                     ( +-  4.59% )
+            22,551      page-faults               #   33.949 K/sec                    ( +-  0.07% )
+     1,175,502,319      cycles                    #    1.770 GHz                      ( +-  0.34% )
+     1,070,888,483      instructions              #    0.90  insn per cycle           ( +-  0.66% )
+       224,904,676      branches                  #  338.583 M/sec                    ( +-  0.68% )
+         5,322,990      branch-misses             #    2.33% of all branches          ( +-  0.21% )
+
+           0.55010 +- 0.00541 seconds time elapsed  ( +-  0.98% )
+

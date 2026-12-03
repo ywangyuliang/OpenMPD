@@ -1,0 +1,39 @@
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+fibonacci(50) = 12586269025
+time: 17.913343 seconds
+OMPD_CALC_TIME_SECONDS=17.913343430
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+fibonacci(50) = 12586269025
+time: 17.899065 seconds
+OMPD_CALC_TIME_SECONDS=17.899065018
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+fibonacci(50) = 12586269025
+time: 17.872885 seconds
+OMPD_CALC_TIME_SECONDS=17.872884750
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+fibonacci(50) = 12586269025
+time: 17.869083 seconds
+OMPD_CALC_TIME_SECONDS=17.869083405
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+fibonacci(50) = 12586269025
+time: 17.901951 seconds
+OMPD_CALC_TIME_SECONDS=17.901950836
+
+ Performance counter stats for 'mpirun -np 3 ../ompd.out 50 30' (5 runs):
+
+         54,064.98 msec task-clock                #    2.923 CPUs utilized            ( +-  0.05% )
+             9,553      context-switches          #  176.792 /sec                     ( +-  0.34% )
+                94      cpu-migrations            #    1.740 /sec                     ( +-  3.57% )
+            68,335      page-faults               #    1.265 K/sec                    ( +-  0.02% )
+   169,249,137,868      cycles                    #    3.132 GHz                      ( +-  0.08% )
+   499,755,302,178      instructions              #    2.95  insn per cycle           ( +-  0.32% )
+    81,346,371,657      branches                  #    1.505 G/sec                    ( +-  0.39% )
+       310,665,299      branch-misses             #    0.38% of all branches          ( +-  0.50% )
+
+           18.4980 +- 0.0120 seconds time elapsed  ( +-  0.06% )
+

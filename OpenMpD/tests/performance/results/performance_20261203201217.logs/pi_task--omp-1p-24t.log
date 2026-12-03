@@ -1,0 +1,34 @@
+num_steps = 1000000000
+pi = 3.141592653589821
+time = 1.220010 seconds
+OMPD_CALC_TIME_SECONDS=1.220010042
+num_steps = 1000000000
+pi = 3.141592653589821
+time = 1.251547 seconds
+OMPD_CALC_TIME_SECONDS=1.251546860
+num_steps = 1000000000
+pi = 3.141592653589821
+time = 1.219000 seconds
+OMPD_CALC_TIME_SECONDS=1.219000101
+num_steps = 1000000000
+pi = 3.141592653589821
+time = 1.271127 seconds
+OMPD_CALC_TIME_SECONDS=1.271126986
+num_steps = 1000000000
+pi = 3.141592653589821
+time = 1.287304 seconds
+OMPD_CALC_TIME_SECONDS=1.287303925
+
+ Performance counter stats for '../openmp.out 1000000000' (5 runs):
+
+          5,198.86 msec task-clock                #    4.154 CPUs utilized            ( +-  1.17% )
+               508      context-switches          #  102.372 /sec                     ( +-  1.94% )
+                 7      cpu-migrations            #    1.411 /sec                     ( +- 12.29% )
+               177      page-faults               #   35.669 /sec                     ( +-  2.45% )
+    14,235,955,591      cycles                    #    2.869 GHz                      ( +-  0.24% )
+    12,096,004,694      instructions              #    0.85  insn per cycle           ( +-  0.04% )
+     1,026,420,724      branches                  #  206.844 M/sec                    ( +-  0.12% )
+            70,561      branch-misses             #    0.01% of all branches          ( +-  2.83% )
+
+            1.2516 +- 0.0135 seconds time elapsed  ( +-  1.08% )
+

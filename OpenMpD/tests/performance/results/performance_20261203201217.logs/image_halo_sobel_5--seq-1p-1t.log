@@ -1,0 +1,39 @@
+Imagen leida: 512x512
+Filtro Sobel 5x5 aplicado 1000 iteracion(es) en 10.797922 s
+OMPD_CALC_TIME_SECONDS=10.797922134
+Para visualizar:
+convert result.out result.out.png
+Imagen leida: 512x512
+Filtro Sobel 5x5 aplicado 1000 iteracion(es) en 10.832214 s
+OMPD_CALC_TIME_SECONDS=10.832214355
+Para visualizar:
+convert result.out result.out.png
+Imagen leida: 512x512
+Filtro Sobel 5x5 aplicado 1000 iteracion(es) en 10.818473 s
+OMPD_CALC_TIME_SECONDS=10.818472862
+Para visualizar:
+convert result.out result.out.png
+Imagen leida: 512x512
+Filtro Sobel 5x5 aplicado 1000 iteracion(es) en 10.843025 s
+OMPD_CALC_TIME_SECONDS=10.843025208
+Para visualizar:
+convert result.out result.out.png
+Imagen leida: 512x512
+Filtro Sobel 5x5 aplicado 1000 iteracion(es) en 10.810715 s
+OMPD_CALC_TIME_SECONDS=10.810714722
+Para visualizar:
+convert result.out result.out.png
+
+ Performance counter stats for '../sequential.out sobel 5 ../../../../../examples/halo/image_filters/lenna.pgm result.out 1000' (5 runs):
+
+         10,820.58 msec task-clock                #    0.998 CPUs utilized            ( +-  0.08% )
+               992      context-switches          #   91.551 /sec                     ( +-  0.35% )
+                 1      cpu-migrations            #    0.092 /sec                     ( +- 37.42% )
+               589      page-faults               #   54.358 /sec                     ( +-  0.09% )
+    34,440,294,603      cycles                    #    3.178 GHz                      ( +-  0.02% )
+   122,400,581,099      instructions              #    3.56  insn per cycle           ( +-  0.00% )
+    18,052,156,380      branches                  #    1.666 G/sec                    ( +-  0.00% )
+        51,339,451      branch-misses             #    0.28% of all branches          ( +-  0.14% )
+
+          10.84125 +- 0.00827 seconds time elapsed  ( +-  0.08% )
+

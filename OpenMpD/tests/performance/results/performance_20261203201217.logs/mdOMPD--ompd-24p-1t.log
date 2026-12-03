@@ -1,0 +1,214 @@
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+03 December 2026 09:06:25 PM
+
+MD
+  C version
+  A molecular dynamics program.
+
+  ND, the spatial dimension, is 3
+  NP, the number of particles in the simulation, is 800
+  STEP_NUM, the number of time steps, is 700
+  DT, the size of each time step, is 0.010000
+
+  At each step, we report the potential and kinetic energies.
+  The sum of these energies should be a constant.
+  As an accuracy check, we also print the relative error
+  in the total energy.
+
+      Step      Potential       Kinetic        (P+K-E0)/E0
+                Energy P        Energy K       Relative Energy Error
+
+         0   318750.371970        0.000000    0.000000e+00
+        70   317560.101824     1212.446205    6.957187e-05
+       140   316540.918278     2523.717522    9.859246e-04
+       210   316797.953011     2641.197712    2.160872e-03
+       280   315622.679296     4350.205300    3.835329e-03
+       350   316379.776692     4444.282174    6.505677e-03
+       420   317434.595812     3775.661660    7.717279e-03
+       490   318138.969097     3261.465526    8.313912e-03
+       560   318476.223663     3049.478273    8.706907e-03
+       630   318707.143453     2905.166725    8.978619e-03
+       700   318934.765019     2745.225577    9.190950e-03
+
+  Elapsed wall time: 1.201378 seconds.
+OMPD_CALC_TIME_SECONDS=1.201378000
+
+MD
+  Normal end of execution.
+
+03 December 2026 09:06:26 PM
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+03 December 2026 09:06:27 PM
+
+MD
+  C version
+  A molecular dynamics program.
+
+  ND, the spatial dimension, is 3
+  NP, the number of particles in the simulation, is 800
+  STEP_NUM, the number of time steps, is 700
+  DT, the size of each time step, is 0.010000
+
+  At each step, we report the potential and kinetic energies.
+  The sum of these energies should be a constant.
+  As an accuracy check, we also print the relative error
+  in the total energy.
+
+      Step      Potential       Kinetic        (P+K-E0)/E0
+                Energy P        Energy K       Relative Energy Error
+
+         0   318750.371970        0.000000    0.000000e+00
+        70   317560.101824     1212.446205    6.957187e-05
+       140   316540.918278     2523.717522    9.859246e-04
+       210   316797.953011     2641.197712    2.160872e-03
+       280   315622.679296     4350.205300    3.835329e-03
+       350   316379.776692     4444.282174    6.505677e-03
+       420   317434.595812     3775.661660    7.717279e-03
+       490   318138.969097     3261.465526    8.313912e-03
+       560   318476.223663     3049.478273    8.706907e-03
+       630   318707.143453     2905.166725    8.978619e-03
+       700   318934.765019     2745.225577    9.190950e-03
+
+  Elapsed wall time: 1.222602 seconds.
+OMPD_CALC_TIME_SECONDS=1.222602000
+
+MD
+  Normal end of execution.
+
+03 December 2026 09:06:28 PM
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+03 December 2026 09:06:29 PM
+
+MD
+  C version
+  A molecular dynamics program.
+
+  ND, the spatial dimension, is 3
+  NP, the number of particles in the simulation, is 800
+  STEP_NUM, the number of time steps, is 700
+  DT, the size of each time step, is 0.010000
+
+  At each step, we report the potential and kinetic energies.
+  The sum of these energies should be a constant.
+  As an accuracy check, we also print the relative error
+  in the total energy.
+
+      Step      Potential       Kinetic        (P+K-E0)/E0
+                Energy P        Energy K       Relative Energy Error
+
+         0   318750.371970        0.000000    0.000000e+00
+        70   317560.101824     1212.446205    6.957187e-05
+       140   316540.918278     2523.717522    9.859246e-04
+       210   316797.953011     2641.197712    2.160872e-03
+       280   315622.679296     4350.205300    3.835329e-03
+       350   316379.776692     4444.282174    6.505677e-03
+       420   317434.595812     3775.661660    7.717279e-03
+       490   318138.969097     3261.465526    8.313912e-03
+       560   318476.223663     3049.478273    8.706907e-03
+       630   318707.143453     2905.166725    8.978619e-03
+       700   318934.765019     2745.225577    9.190950e-03
+
+  Elapsed wall time: 1.221790 seconds.
+OMPD_CALC_TIME_SECONDS=1.221790000
+
+MD
+  Normal end of execution.
+
+03 December 2026 09:06:30 PM
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+03 December 2026 09:06:30 PM
+
+MD
+  C version
+  A molecular dynamics program.
+
+  ND, the spatial dimension, is 3
+  NP, the number of particles in the simulation, is 800
+  STEP_NUM, the number of time steps, is 700
+  DT, the size of each time step, is 0.010000
+
+  At each step, we report the potential and kinetic energies.
+  The sum of these energies should be a constant.
+  As an accuracy check, we also print the relative error
+  in the total energy.
+
+      Step      Potential       Kinetic        (P+K-E0)/E0
+                Energy P        Energy K       Relative Energy Error
+
+         0   318750.371970        0.000000    0.000000e+00
+        70   317560.101824     1212.446205    6.957187e-05
+       140   316540.918278     2523.717522    9.859246e-04
+       210   316797.953011     2641.197712    2.160872e-03
+       280   315622.679296     4350.205300    3.835329e-03
+       350   316379.776692     4444.282174    6.505677e-03
+       420   317434.595812     3775.661660    7.717279e-03
+       490   318138.969097     3261.465526    8.313912e-03
+       560   318476.223663     3049.478273    8.706907e-03
+       630   318707.143453     2905.166725    8.978619e-03
+       700   318934.765019     2745.225577    9.190950e-03
+
+  Elapsed wall time: 1.240223 seconds.
+OMPD_CALC_TIME_SECONDS=1.240223000
+
+MD
+  Normal end of execution.
+
+03 December 2026 09:06:32 PM
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+03 December 2026 09:06:32 PM
+
+MD
+  C version
+  A molecular dynamics program.
+
+  ND, the spatial dimension, is 3
+  NP, the number of particles in the simulation, is 800
+  STEP_NUM, the number of time steps, is 700
+  DT, the size of each time step, is 0.010000
+
+  At each step, we report the potential and kinetic energies.
+  The sum of these energies should be a constant.
+  As an accuracy check, we also print the relative error
+  in the total energy.
+
+      Step      Potential       Kinetic        (P+K-E0)/E0
+                Energy P        Energy K       Relative Energy Error
+
+         0   318750.371970        0.000000    0.000000e+00
+        70   317560.101824     1212.446205    6.957187e-05
+       140   316540.918278     2523.717522    9.859246e-04
+       210   316797.953011     2641.197712    2.160872e-03
+       280   315622.679296     4350.205300    3.835329e-03
+       350   316379.776692     4444.282174    6.505677e-03
+       420   317434.595812     3775.661660    7.717279e-03
+       490   318138.969097     3261.465526    8.313912e-03
+       560   318476.223663     3049.478273    8.706907e-03
+       630   318707.143453     2905.166725    8.978619e-03
+       700   318934.765019     2745.225577    9.190950e-03
+
+  Elapsed wall time: 1.202639 seconds.
+OMPD_CALC_TIME_SECONDS=1.202639000
+
+MD
+  Normal end of execution.
+
+03 December 2026 09:06:34 PM
+
+ Performance counter stats for 'mpirun --use-hwthread-cpus -np 24 ../ompd.out 3 800 700 0.01' (5 runs):
+
+         30,335.99 msec task-clock                #   16.343 CPUs utilized            ( +-  0.53% )
+            41,678      context-switches          #    1.359 K/sec                    ( +-  1.44% )
+             4,815      cpu-migrations            #  157.041 /sec                     ( +-  0.44% )
+           142,714      page-faults               #    4.655 K/sec                    ( +-  0.01% )
+    77,842,836,385      cycles                    #    2.539 GHz                      ( +-  0.56% )
+    88,821,099,747      instructions              #    1.13  insn per cycle           ( +-  0.66% )
+    13,628,657,184      branches                  #  444.499 M/sec                    ( +-  0.80% )
+        37,813,920      branch-misses             #    0.27% of all branches          ( +-  0.97% )
+
+           1.85625 +- 0.00554 seconds time elapsed  ( +-  0.30% )
+

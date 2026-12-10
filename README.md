@@ -15,7 +15,7 @@ The translator is built as a single executable, `fparse`.
 ## Repository layout
 
 ```
-OMPD/
+OpenMPD/
 ├── OpenMpD/
 │   ├── include/   translator headers
 │   ├── src/       translator and runtime sources
@@ -28,13 +28,13 @@ OMPD/
 
 ## Build and run
 
-OpenMPD is intended for Linux systems. It requires GNU Make, GCC/G++, Bison, Flex, an MPI implementation that provides `mpicc` and `mpirun`, and Python 3 for the test scripts. The performance tests also require Linux `perf`.
+OpenMPD is intended for Linux systems. It requires GNU Make, GCC/G++, Bison, Flex, an MPI implementation that provides `mpicc` and `mpirun`, and Python 3.10 or later for the test scripts. The performance tests also require Open MPI and Linux `perf`.
 
 Clone the repository and enter the translator directory before running the commands in this README:
 
 ```sh
-git clone https://github.com/Yul1ang/OMPD.git
-cd OMPD/OpenMpD
+git clone https://github.com/ywangyuliang/OpenMPD.git
+cd OpenMPD/OpenMpD
 ```
 
 ### 1. Build the translator
@@ -81,7 +81,7 @@ Programs that use `task_async` or `taskwait` must be linked with the OpenMPD tas
 ```sh
 ./fparse ../examples/tasks/fibonacci/fibonacci-ompd.c log.txt error.txt fibonacci_ompd_output.c
 mpicc -O2 fibonacci_ompd_output.c src/ompd_runtime.c src/hash_map.c -Iinclude -o fibonacci_ompd_out
-mpirun -np 4 ./fibonacci_ompd_out 20 10
+mpirun -np 5 ./fibonacci_ompd_out 20 10
 ```
 
 ### 4. Complete example commands
@@ -250,6 +250,8 @@ mpirun -np 4 ./image_halo_ompd_out g 5 ../examples/halo/image_filters/lenna.pgm 
 
 #### Tasking: Fibonacci
 
+Scalable tasking examples use one extra MPI process for the scheduler: 8 compute processes require `-np 9`.
+
 ```sh
 gcc -O2 ../examples/tasks/fibonacci/fibonacci-seq.c -o fibonacci_seq_out
 ./fibonacci_seq_out 50
@@ -260,8 +262,9 @@ gcc -O2 -fopenmp ../examples/tasks/fibonacci/fibonacci-omp.c -o fibonacci_omp_ou
 
 ./fparse ../examples/tasks/fibonacci/fibonacci-ompd.c log.txt error.txt fibonacci_ompd_output.c
 mpicc -O2 fibonacci_ompd_output.c src/ompd_runtime.c src/hash_map.c -Iinclude -o fibonacci_ompd_out
-mpirun -np 8 ./fibonacci_ompd_out 50 30
-mpirun --use-hwthread-cpus -np 16 ./fibonacci_ompd_out 50 30
+mpirun -np 9 ./fibonacci_ompd_out 50 30
+mpirun --use-hwthread-cpus -np 13 ./fibonacci_ompd_out 50 30
+mpirun --use-hwthread-cpus --oversubscribe -np 25 ./fibonacci_ompd_out 50 30
 ```
 
 #### Tasking: PI
@@ -276,7 +279,7 @@ gcc -O2 -fopenmp ../examples/tasks/pi_task/pi_task_omp.c -o pi_task_omp_out -lm
 
 ./fparse ../examples/tasks/pi_task/pi_task_ompd.c log.txt error.txt pi_task_ompd_output.c
 mpicc -O2 pi_task_ompd_output.c src/ompd_runtime.c src/hash_map.c -Iinclude -lm -o pi_task_ompd_out
-mpirun -np 4 ./pi_task_ompd_out 1000000000
+mpirun -np 5 ./pi_task_ompd_out 1000000000
 ```
 
 #### Tasking: Binomial
@@ -291,7 +294,7 @@ gcc -O2 -fopenmp ../examples/tasks/binomial/binomial_omp.c -o binomial_omp_out
 
 ./fparse ../examples/tasks/binomial/binomial_task_ompd.c log.txt error.txt binomial_task_ompd_output.c
 mpicc -O2 binomial_task_ompd_output.c src/ompd_runtime.c src/hash_map.c -Iinclude -o binomial_task_ompd_out
-mpirun -np 4 ./binomial_task_ompd_out 35 17 20
+mpirun -np 5 ./binomial_task_ompd_out 35 17 20
 ```
 
 #### Tasking: Pipeline
@@ -332,7 +335,7 @@ gcc -O2 -fopenmp ../examples/tasks/simpson/simpson_omp.c -lm -o simpson_omp_out
 
 ./fparse ../examples/tasks/simpson/simpson_task_ompd.c log.txt error.txt simpson_task_ompd_output.c
 mpicc -O2 simpson_task_ompd_output.c src/ompd_runtime.c src/hash_map.c -Iinclude -lm -o simpson_task_ompd_out
-mpirun -np 4 ./simpson_task_ompd_out 1e-8 20 10
+mpirun -np 5 ./simpson_task_ompd_out 1e-8 20 10
 ```
 
 ## Architecture
@@ -363,7 +366,7 @@ The scanner sends the remaining C tokens to `writer.cc`. The writer constructs o
 
 Tasking also uses the second pass, but task bodies are captured instead of copied directly. The tasking modules store each `task_async` body and generate a function for it. At the original position of the directive, they generate the code that creates the task, registers its dependencies and submits it to the runtime.
 
-The scheduler normally selects the task that became ready most recently (LIFO). At `taskwait`, its worker only selects ready tasks created by the waiting task, directly or through other tasks. If several are ready, it selects the most recent one.
+The master uses MPI world rank 0 with or without tasking. With tasking, the scheduler uses the last rank (`numprocs - 1`).
 
 After parsing, `main.cc` flushes the writer and applies the deferred output slots. These slots contain headers, global declarations and task definitions that must appear earlier in the generated file.
 
@@ -373,7 +376,7 @@ The translator supports three groups of constructs:
 
 - **Data and work distribution.** A `cluster` region can allocate and broadcast data with `alloc` and `broad`, move arrays with `scatter`, `gather` and `allgather`, apply `reduction` and `allreduction`, and distribute loop iterations. `declare cluster` generates MPI datatype declarations.
 - **Halo exchange.** A `halo(...)` clause declared on a `cluster` marks the array that needs ghost-border communication. A later `cluster distribute update halo(...)` uses the bounds of the last distributed loop and emits neighbour exchanges for the rows above and below the local block.
-- **Tasking.** The translator supports `task_async` and `taskwait`. It captures each asynchronous task body and generates its function and input structure. `ompd_runtime.c` manages dependencies and selects ready tasks in LIFO order. At `taskwait`, it only selects work created by the waiting task, directly or through other tasks. `depend(inout: ...)` preserves the initial value and serializes read-modify-write tasks that use the same dependency.
+- **Tasking.** The translator supports `task_async` and `taskwait`. `ompd_runtime.c` manages dependencies and selects ready tasks in LIFO order. At `taskwait`, it only selects work created by the waiting task, directly or through other tasks. `depend(inout: ...)` preserves the initial value and serializes read-modify-write tasks that use the same dependency.
 
 ## File map
 
@@ -464,13 +467,22 @@ The script also accepts `CASES_FILE` and `CASE_TIMEOUT` as environment variables
 
 ## Performance tests
 
-The performance tests use the same process and thread counts for every benchmark:
+The performance tests use the following process and thread counts:
 
-- `run_performance.py` defines 2, 4, 8, 12 and 24 as the single process/thread scale.
+- `run_performance.py` uses 2, 4, 8, 12 and 24 OpenMP threads. OpenMPD tasking uses 3, 5, 9, 13 and 25 MPI processes, including one scheduler. Other OpenMPD cases and MPI references use 2, 4, 8, 12 and 24 processes.
 - `tests/performance/cases.tsv` lists the available variants for each benchmark. Individual cases cannot define a different scale.
 - Fixed-topology examples such as `pipeline` (5 teams) and `inventory_inout` (4 teams) remain in the regression tests and are not part of the performance tests.
 
-Each benchmark therefore has eleven core measurements: one sequential run, five OpenMP runs with 2, 4, 8, 12 and 24 threads, and five OpenMPD runs with the same number of MPI processes. Use `--include-ompd-openmp` to include the available OpenMPD+OpenMP configurations.
+The runner uses Open MPI's `--use-hwthread-cpus` for more than 12 MPI processes. Only the 25-process tasking point also uses `--oversubscribe`.
+
+Each benchmark has eleven core measurements: one sequential run, five OpenMP runs and five OpenMPD runs. Use `--include-ompd-openmp` to include the available OpenMPD+OpenMP configurations.
+
+From `OpenMpD/`, select benchmarks by name or use a file with one name from `cases.tsv` per line. The file `paper_cases.txt` lists the eight examples used in the paper. You can combine both options. Repeated names run once. Add `--plan` to preview the selection.
+
+```sh
+python3 tests/performance/run_performance.py --case fibonacci binomial
+python3 tests/performance/run_performance.py --case-list tests/performance/paper_cases.txt
+```
 
 Preview the complete plan without compiling or running anything:
 
@@ -538,7 +550,7 @@ El traductor se construye como un único ejecutable, `fparse`.
 ## Estructura del repositorio
 
 ```
-OMPD/
+OpenMPD/
 ├── OpenMpD/
 │   ├── include/   cabeceras del traductor
 │   ├── src/       fuentes del traductor y del runtime
@@ -551,13 +563,13 @@ OMPD/
 
 ## Construir y ejecutar
 
-OpenMPD está pensado para sistemas Linux. Requiere GNU Make, GCC/G++, Bison, Flex, una implementación de MPI que proporcione `mpicc` y `mpirun`, y Python 3 para los scripts de pruebas. Las pruebas de rendimiento también requieren `perf` para Linux.
+OpenMPD está pensado para sistemas Linux. Requiere GNU Make, GCC/G++, Bison, Flex, una implementación de MPI que proporcione `mpicc` y `mpirun`, y Python 3.10 o posterior para los scripts de pruebas. Las pruebas de rendimiento también requieren Open MPI y `perf` para Linux.
 
 Clona el repositorio y entra en el directorio del traductor antes de ejecutar los comandos de este README:
 
 ```sh
-git clone https://github.com/Yul1ang/OMPD.git
-cd OMPD/OpenMpD
+git clone https://github.com/ywangyuliang/OpenMPD.git
+cd OpenMPD/OpenMpD
 ```
 
 ### 1. Construir el traductor
@@ -604,7 +616,7 @@ Los programas que usan `task_async` o `taskwait` deben enlazarse con el runtime 
 ```sh
 ./fparse ../examples/tasks/fibonacci/fibonacci-ompd.c log.txt error.txt fibonacci_ompd_output.c
 mpicc -O2 fibonacci_ompd_output.c src/ompd_runtime.c src/hash_map.c -Iinclude -o fibonacci_ompd_out
-mpirun -np 4 ./fibonacci_ompd_out 20 10
+mpirun -np 5 ./fibonacci_ompd_out 20 10
 ```
 
 ### 4. Comandos completos de ejemplos
@@ -773,6 +785,8 @@ mpirun -np 4 ./image_halo_ompd_out g 5 ../examples/halo/image_filters/lenna.pgm 
 
 #### Tasking: Fibonacci
 
+Los ejemplos de tasking escalables usan un proceso MPI adicional para el scheduler: 8 procesos de cálculo requieren `-np 9`.
+
 ```sh
 gcc -O2 ../examples/tasks/fibonacci/fibonacci-seq.c -o fibonacci_seq_out
 ./fibonacci_seq_out 50
@@ -783,8 +797,9 @@ gcc -O2 -fopenmp ../examples/tasks/fibonacci/fibonacci-omp.c -o fibonacci_omp_ou
 
 ./fparse ../examples/tasks/fibonacci/fibonacci-ompd.c log.txt error.txt fibonacci_ompd_output.c
 mpicc -O2 fibonacci_ompd_output.c src/ompd_runtime.c src/hash_map.c -Iinclude -o fibonacci_ompd_out
-mpirun -np 8 ./fibonacci_ompd_out 50 30
-mpirun --use-hwthread-cpus -np 16 ./fibonacci_ompd_out 50 30
+mpirun -np 9 ./fibonacci_ompd_out 50 30
+mpirun --use-hwthread-cpus -np 13 ./fibonacci_ompd_out 50 30
+mpirun --use-hwthread-cpus --oversubscribe -np 25 ./fibonacci_ompd_out 50 30
 ```
 
 #### Tasking: PI
@@ -799,7 +814,7 @@ gcc -O2 -fopenmp ../examples/tasks/pi_task/pi_task_omp.c -o pi_task_omp_out -lm
 
 ./fparse ../examples/tasks/pi_task/pi_task_ompd.c log.txt error.txt pi_task_ompd_output.c
 mpicc -O2 pi_task_ompd_output.c src/ompd_runtime.c src/hash_map.c -Iinclude -lm -o pi_task_ompd_out
-mpirun -np 4 ./pi_task_ompd_out 1000000000
+mpirun -np 5 ./pi_task_ompd_out 1000000000
 ```
 
 #### Tasking: Binomial
@@ -814,7 +829,7 @@ gcc -O2 -fopenmp ../examples/tasks/binomial/binomial_omp.c -o binomial_omp_out
 
 ./fparse ../examples/tasks/binomial/binomial_task_ompd.c log.txt error.txt binomial_task_ompd_output.c
 mpicc -O2 binomial_task_ompd_output.c src/ompd_runtime.c src/hash_map.c -Iinclude -o binomial_task_ompd_out
-mpirun -np 4 ./binomial_task_ompd_out 35 17 20
+mpirun -np 5 ./binomial_task_ompd_out 35 17 20
 ```
 
 #### Tasking: Pipeline
@@ -855,7 +870,7 @@ gcc -O2 -fopenmp ../examples/tasks/simpson/simpson_omp.c -lm -o simpson_omp_out
 
 ./fparse ../examples/tasks/simpson/simpson_task_ompd.c log.txt error.txt simpson_task_ompd_output.c
 mpicc -O2 simpson_task_ompd_output.c src/ompd_runtime.c src/hash_map.c -Iinclude -lm -o simpson_task_ompd_out
-mpirun -np 4 ./simpson_task_ompd_out 1e-8 20 10
+mpirun -np 5 ./simpson_task_ompd_out 1e-8 20 10
 ```
 
 ## Arquitectura
@@ -886,7 +901,7 @@ El scanner envía los tokens C restantes a `writer.cc`. El writer construye una 
 
 Tasking también usa la segunda pasada, pero los cuerpos de tarea se capturan en vez de copiarse directamente. Los módulos de tasking guardan el cuerpo de cada `task_async` y generan una función para él. En la posición original de la directiva generan el código que crea la tarea, registra sus dependencias y la envía al runtime.
 
-El planificador selecciona normalmente la tarea que ha pasado a estar lista más recientemente (LIFO). En `taskwait`, su worker solo selecciona tareas listas creadas por la tarea que espera, directamente o a través de otras tareas. Si hay varias, selecciona la más reciente.
+El master usa el rango 0 de MPI_COMM_WORLD, con y sin tasking. Con tasking, el scheduler ocupa el último rango (`numprocs - 1`).
 
 Al terminar el análisis, `main.cc` vacía el writer y aplica los slots diferidos. Estos slots contienen cabeceras, declaraciones globales y definiciones de tareas que deben aparecer antes en el fichero generado.
 
@@ -896,7 +911,7 @@ El repositorio contiene tres grupos principales de construcciones traducidas:
 
 - **Distribución de datos y trabajo.** Una región `cluster` puede reservar y difundir datos con `alloc` y `broad`, mover arrays con `scatter`, `gather` y `allgather`, aplicar `reduction` y `allreduction`, y distribuir las iteraciones de un bucle. `declare cluster` genera declaraciones de tipos MPI.
 - **Intercambio de halo.** Una cláusula `halo(...)` declarada en un `cluster` marca el array que necesita comunicación de bordes fantasma. Después, `cluster distribute update halo(...)` usa los límites del último bucle distribuido y emite intercambios con los vecinos para las filas superior e inferior del bloque local.
-- **Tasking.** El traductor soporta `task_async` y `taskwait`. Captura el cuerpo de cada tarea asíncrona y genera su función y su estructura de entrada. `ompd_runtime.c` gestiona las dependencias y selecciona las tareas listas en orden LIFO. En `taskwait`, solo selecciona trabajo creado por la tarea que espera, directamente o a través de otras tareas. `depend(inout: ...)` conserva el valor inicial y serializa las tareas de lectura-modificación-escritura sobre una misma dependencia.
+- **Tasking.** El traductor soporta `task_async` y `taskwait`. `ompd_runtime.c` gestiona las dependencias y selecciona las tareas listas en orden LIFO. En `taskwait`, solo selecciona trabajo creado por la tarea que espera, directamente o a través de otras tareas. `depend(inout: ...)` conserva el valor inicial y serializa las tareas de lectura-modificación-escritura sobre una misma dependencia.
 
 ## Mapa de ficheros
 
@@ -985,13 +1000,22 @@ El script también acepta `CASES_FILE`, `WORK_ROOT` y `CASE_TIMEOUT` como variab
 
 ## Pruebas de rendimiento
 
-Las pruebas de rendimiento usan los mismos números de procesos e hilos para todos los ejemplos:
+Las pruebas de rendimiento usan los siguientes números de procesos e hilos:
 
-- `run_performance.py` fija 2, 4, 8, 12 y 24 como única escala de procesos e hilos.
+- `run_performance.py` usa 2, 4, 8, 12 y 24 hilos OpenMP. OpenMPD con tasking usa 3, 5, 9, 13 y 25 procesos MPI, incluyendo un scheduler. Los demás casos OpenMPD y las referencias MPI usan 2, 4, 8, 12 y 24 procesos.
 - `tests/performance/cases.tsv` enumera las variantes disponibles para cada ejemplo. Ningún caso puede definir una escala distinta.
 - Los ejemplos de topología fija, como `pipeline` (5 equipos) e `inventory_inout` (4 equipos), permanecen en las pruebas de regresión y no forman parte de las pruebas de rendimiento.
 
-Cada ejemplo tiene, por tanto, once medidas principales: una ejecución secuencial, cinco ejecuciones OpenMP con 2, 4, 8, 12 y 24 hilos, y cinco ejecuciones OpenMPD con el mismo número de procesos MPI. Usa `--include-ompd-openmp` para incluir las configuraciones OpenMPD+OpenMP disponibles.
+El script usa `--use-hwthread-cpus` de Open MPI cuando hay más de 12 procesos MPI. Solo añade `--oversubscribe` para los 25 procesos de tasking.
+
+Cada ejemplo tiene once medidas principales: una ejecución secuencial, cinco ejecuciones OpenMP y cinco ejecuciones OpenMPD. Usa `--include-ompd-openmp` para incluir las configuraciones OpenMPD+OpenMP disponibles.
+
+Desde `OpenMpD/`, elige los ejemplos por nombre o usa un fichero con un nombre de `cases.tsv` por línea. El fichero `paper_cases.txt` contiene los ocho ejemplos del artículo. Puedes combinar las dos opciones. Los nombres repetidos se ejecutan una sola vez. Añade `--plan` para comprobar la selección.
+
+```sh
+python3 tests/performance/run_performance.py --case fibonacci binomial
+python3 tests/performance/run_performance.py --case-list tests/performance/paper_cases.txt
+```
 
 El plan completo puede revisarse sin compilar ni ejecutar nada:
 

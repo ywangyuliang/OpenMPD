@@ -10,7 +10,7 @@
 
 using namespace std;
 
-extern ofstream output;
+extern ofstream output, errFile;
 
 int clause_forwarding_active = 0;
 
@@ -297,6 +297,26 @@ static int distribute_type_keyword_skip(const char *text)
     return -1;
 }
 
+/* Finds the step number of the loop */
+static string distribute_calculate_step(const string &increment_expr_r) {
+    size_t posIni = increment_expr_r.find("=");
+    size_t posFin;
+
+    for (++posIni; posIni < increment_expr_r.size(); ++posIni) {
+        if (increment_expr_r.at(posIni) != ' ' && increment_expr_r.at(posIni) != '\t') {
+            break;
+        }
+    }
+
+    for (posFin = posIni; posFin < increment_expr_r.size(); ++posFin) {
+        if (increment_expr_r.at(posFin) == ' ' || increment_expr_r.at(posFin) == '\t' || increment_expr_r.at(posFin) == ')') {
+            break;
+        }
+    }
+
+    return increment_expr_r.substr(posIni, posFin - posIni);
+}
+
 /* Replaces the first occurrence of the loop variable in the increment
    expression with the generated __distrib index */
 static string distribute_increment_with_distrib(const string &increment_expr, const string &loop_variable)
@@ -305,6 +325,61 @@ static string distribute_increment_with_distrib(const string &increment_expr, co
 
     if(loop_variable.empty() || pos == string::npos){
         return increment_expr;
+    }
+
+    translator_distribute_state_t *state = distribute_state();
+    const string increment_expr_r = increment_expr.substr(pos + loop_variable.size());
+
+    switch (increment_expr_r.at(0)) {
+        case '+': state->step_operation = ADD;
+                  if (increment_expr_r.at(1) == '+') {
+                    state->step = "1";
+                  }
+                  else if (increment_expr_r.at(1) == '=') {
+                    state->step = distribute_calculate_step(increment_expr_r);
+                  }
+                  else {
+                    goto go_to_default;
+                  }
+                  break;
+        case '-': state->step_operation = SUB;
+                  if (increment_expr_r.at(1) == '-') {
+                    state->step = "1";
+                  }
+                  else if (increment_expr_r.at(1) == '=') {
+                    state->step = distribute_calculate_step(increment_expr_r);
+                  }
+                  else {
+                    goto go_to_default;
+                  }
+                  break;
+        case '*': if (increment_expr_r.at(1) != '=') {
+                    goto go_to_default;
+                  }
+                  state->step_operation = MUL;
+                  state->step = distribute_calculate_step(increment_expr_r);
+                  break;
+        case '/': if (increment_expr_r.at(1) != '=') {
+                    goto go_to_default;
+                  }
+                  state->step_operation = DIV;
+                  state->step = distribute_calculate_step(increment_expr_r);
+                  break;
+        case '>': if (increment_expr_r.at(1) != '>' || increment_expr_r.at(2) != '=') {
+                    goto go_to_default;
+                  }
+                  state->step_operation = LRS;
+                  state->step = distribute_calculate_step(increment_expr_r);
+                  break;
+        case '<': if (increment_expr_r.at(1) != '<' || increment_expr_r.at(2) != '=') {
+                    goto go_to_default;
+                  }
+                  state->step_operation = LLS;
+                  state->step = distribute_calculate_step(increment_expr_r);
+                  break;
+        default: go_to_default:
+                    state->step_operation = NONE;
+                    break;
     }
 
     return increment_expr.substr(0, pos) + "__distrib" + increment_expr.substr(pos + loop_variable.size());
@@ -332,6 +407,7 @@ void distribute_rewrite_loop_header(string *start_expr, string *end_expr, char *
     int skip_chars = 0;
     int capture_after_operator = 0;
     int capture_start_from_condition = 0;
+    int end_condition_modifier = 0;
     string initializer_lhs = "";
     string condition_lhs = "";
     string increment_expr = "";
@@ -386,9 +462,9 @@ void distribute_rewrite_loop_header(string *start_expr, string *end_expr, char *
                     if((skip_chars = distribute_type_keyword_skip((*line) + i)) >= 0){continue;}
                     skip_chars = 0;
 
-                    if((*line)[i] == '<' && (*line)[i + 1] == '='){capture_after_operator = 1; i++; capture_start_from_condition = 0; comparison_operator = "<="; continue;}
+                    if((*line)[i] == '<' && (*line)[i + 1] == '='){capture_after_operator = 1; i++; capture_start_from_condition = 0; comparison_operator = "<"; end_condition_modifier = 1; continue;}
                     else if((*line)[i] == '<'){capture_after_operator = 1; capture_start_from_condition = 0; comparison_operator = "<"; continue;}
-                    if((*line)[i] == '>' && (*line)[i + 1] == '='){capture_after_operator = 1; i++; capture_start_from_condition = 0; comparison_operator = ">="; continue;}
+                    if((*line)[i] == '>' && (*line)[i + 1] == '='){capture_after_operator = 1; i++; capture_start_from_condition = 0; comparison_operator = ">"; end_condition_modifier = -1; continue;}
                     else if((*line)[i] == '>'){capture_after_operator = 1; capture_start_from_condition = 0; comparison_operator = ">"; continue;}
 
                     if((*line)[i] == '=' && (*line)[i + 1] == '='){cout << "The == operator is not supported in distribute" << endl; exit(EXIT_FAILURE);}
@@ -411,6 +487,13 @@ void distribute_rewrite_loop_header(string *start_expr, string *end_expr, char *
 
     string increment_rewritten = distribute_increment_with_distrib(increment_expr, state->loop_variable);
     string rewritten;
+
+    if (end_condition_modifier == 1) {
+        *end_expr += " + 1";
+    }
+    else if (end_condition_modifier == -1 && state->step_operation != DIV) {
+        *end_expr += " - 1";
+    }
 
     if(!state->schedule_expr.empty()){
         string step_sign = (comparison_operator.find('<') != string::npos) ? "+ " : "- ";
@@ -441,6 +524,7 @@ void distribute_rewrite_loop_header(string *start_expr, string *end_expr, char *
 }
 
 void distribute_emit_mpi_worksharing(string start_expr, string end_expr) {
+    translator_distribute_state_t *state = distribute_state();
     string distribute;
 
     halo_set_last_distribute_bounds(start_expr.c_str(), end_expr.c_str());
@@ -453,14 +537,111 @@ void distribute_emit_mpi_worksharing(string start_expr, string end_expr) {
             "__end = " + end_expr + ";\n";
     }
     else {
-        distribute =
-            "{\nint __iter;\nint __start;\nint __end;\n__iter = (((" + end_expr + ") - (" + start_expr + ")) / __numprocs);\n" +
-            "if (__taskid < (((" + end_expr + ") - (" + start_expr + ")) % __numprocs))\n" +
-            "\t__iter++;\n" +
-            "__start = ((" + start_expr + ") + __iter * __taskid);\n" +
-            "if (__taskid >= (((" + end_expr + ") - (" + start_expr + ")) % __numprocs))\n" +
-            "\t__start += (((" + end_expr + ") - (" + start_expr + ")) % __numprocs);\n" +
-            "__end = __start + __iter;\nif (__taskid == (__numprocs - 1)) assert(__end == (" + end_expr + "));\n";
+        switch (state->step_operation) {
+            case ADD:
+                distribute =
+                "{\nint __total_iter = ((" + end_expr + ") - (" + start_expr + "))/" + state->step + ";\n" +
+                    "if (((" + end_expr + ") - (" + start_expr + ")) % " + state->step + " > 0)\n" +
+                        "\t__total_iter++;\n" +
+
+                    "int __iter;\nint __start;\nint __end;\n" +
+
+                    "__iter = __total_iter/__numprocs;\n" +
+                    "if (__taskid < __total_iter % __numprocs)\n" +
+                        "\t__iter++;\n" +
+
+                    "__start = " + start_expr + " + __iter * __taskid * " + state->step + ";\n" +
+                    "if (__taskid >= __total_iter % __numprocs)\n" +
+                        "\t__start += (__total_iter % __numprocs) * " + state->step + ";\n" +
+
+                    "__end = __start + __iter * " + state->step + ";\n";
+                break;
+            case SUB:
+                distribute =
+                "{\nint __total_iter = ((" + start_expr + ") - (" + end_expr + "))/" + state->step + ";\n" +
+                    "if (((" + start_expr + ") - (" + end_expr + ")) % " + state->step + " > 0)\n" +
+                        "\t__total_iter++;\n" +
+
+                    "int __iter;\nint __start;\nint __end;\n" +
+
+                    "__iter = __total_iter/__numprocs;\n" +
+                    "if (__taskid < __total_iter % __numprocs)\n" +
+                        "\t__iter++;\n" +
+
+                    "__start = " + start_expr + " - __iter * __taskid * " + state->step + ";\n" +
+                    "if (__taskid >= __total_iter % __numprocs)\n" +
+                        "\t__start -= (__total_iter % __numprocs) * " + state->step + ";\n" +
+
+                    "__end = __start - __iter * " + state->step + ";\n";
+                break;
+            case MUL:
+                distribute =
+                "{\nint __total_iter = ceil(log((" + end_expr + ") / (" + start_expr + "))/log(" + state->step + "));\n" +
+
+                    "int __iter;\nint __start;\nint __end;\n" +
+
+                    "__iter = __total_iter/__numprocs;\n" +
+                    "if (__taskid < __total_iter % __numprocs)\n" +
+                        "\t__iter++;\n" +
+
+                    "__start = " + start_expr + " * pow(" + state->step + ", __iter * __taskid);\n" +
+                    "if (__taskid >= __total_iter % __numprocs)\n" +
+                        "\t__start *= pow(" + state->step + ", __total_iter % __numprocs);\n" +
+
+                    "__end = __start * pow(" + state->step + ", __iter);\n";
+                break;
+            case DIV:
+                distribute =
+                "{\nint __total_iter = ceil(log((" + start_expr + ") / (" + end_expr + "))/log(" + state->step + "));\n" +
+
+                    "int __iter;\nint __start;\nint __end;\n" +
+
+                    "__iter = __total_iter/__numprocs;\n" +
+                    "if (__taskid < __total_iter % __numprocs)\n" +
+                        "\t__iter++;\n" +
+
+                    "__start = " + start_expr + " / pow(" + state->step + ", __iter * __taskid);\n" +
+                    "if (__taskid >= __total_iter % __numprocs)\n" +
+                        "\t__start /= pow(" + state->step + ", __total_iter % __numprocs);\n" +
+
+                    "__end = __start / pow(" + state->step + ", __iter);\n";
+                break;
+            case LRS:
+                distribute =
+                "{\nint __total_iter = ceil(log((" + start_expr + ") / (" + end_expr + "))/log(1 << " + state->step + "));\n" +
+
+                    "int __iter;\nint __start;\nint __end;\n" +
+
+                    "__iter = __total_iter/__numprocs;\n" +
+                    "if (__taskid < __total_iter % __numprocs)\n" +
+                        "\t__iter++;\n" +
+
+                    "__start = " + start_expr + " / pow(1 << " + state->step + ", __iter * __taskid);\n" +
+                    "if (__taskid >= __total_iter % __numprocs)\n" +
+                        "\t__start /= pow(1 << " + state->step + ", __total_iter % __numprocs);\n" +
+
+                    "__end = __start / pow(1 << " + state->step + ", __iter);\n";
+                break;
+            case LLS:
+                distribute =
+                "{\nint __total_iter = ceil(log((" + end_expr + ") / (" + start_expr + "))/log(1 << " + state->step + "));\n" +
+
+                    "int __iter;\nint __start;\nint __end;\n" +
+
+                    "__iter = __total_iter/__numprocs;\n" +
+                    "if (__taskid < __total_iter % __numprocs)\n" +
+                        "\t__iter++;\n" +
+
+                    "__start = " + start_expr + " * pow(1 << " + state->step + ", __iter * __taskid);\n" +
+                    "if (__taskid >= __total_iter % __numprocs)\n" +
+                        "\t__start *= pow(1 << " + state->step + ", __total_iter % __numprocs);\n" +
+
+                    "__end = __start * pow(1 << " + state->step + ", __iter);\n";
+                break;
+            case NONE:
+                errFile << "Operator used in the step statement of the loop is not supported by OpenMPD." << endl;
+                exit(EXIT_FAILURE);
+        }
     }
     
     output << distribute << endl;

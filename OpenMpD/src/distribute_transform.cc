@@ -378,7 +378,7 @@ static string distribute_increment_with_distrib(const string &increment_expr, co
                   state->step = distribute_calculate_step(increment_expr_r);
                   break;
         default: go_to_default:
-                    state->step_operation = NONE;
+                    state->step_operation = NONEOP;
                     break;
     }
 
@@ -638,7 +638,7 @@ void distribute_emit_mpi_worksharing(string start_expr, string end_expr) {
 
                     "__end = __start * pow(1 << " + state->step + ", __iter);\n";
                 break;
-            case NONE:
+            case NONEOP:
                 errFile << "Operator used in the step statement of the loop is not supported by OpenMPD." << endl;
                 exit(EXIT_FAILURE);
         }

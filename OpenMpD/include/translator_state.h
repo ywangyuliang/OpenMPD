@@ -16,6 +16,16 @@
  */
 #define DISTRIBUTE_BRACE_CLOSED (-100)
 
+typedef enum {
+    NONEOP = 0,
+    ADD,
+    SUB,
+    MUL,
+    DIV,
+    LRS,
+    LLS
+} STEP_OP;
+
 typedef struct {
     int expect_task_body;
     int in_task_body_parse;
@@ -27,6 +37,8 @@ typedef struct {
     int for_state;
     int brace_count;
     int insert_for_braces;
+    STEP_OP step_operation;
+    std::string step;
     std::string pending_lines;
     std::string loop_variable;
     std::string schedule_expr;

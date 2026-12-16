@@ -1,0 +1,39 @@
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+fibonacci(50) = 12586269025
+time: 4.159579 seconds
+OMPD_CALC_TIME_SECONDS=4.159578800
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+fibonacci(50) = 12586269025
+time: 4.344696 seconds
+OMPD_CALC_TIME_SECONDS=4.344696045
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+fibonacci(50) = 12586269025
+time: 4.463683 seconds
+OMPD_CALC_TIME_SECONDS=4.463683128
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+fibonacci(50) = 12586269025
+time: 4.205270 seconds
+OMPD_CALC_TIME_SECONDS=4.205269814
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+fibonacci(50) = 12586269025
+time: 4.050395 seconds
+OMPD_CALC_TIME_SECONDS=4.050395012
+
+ Performance counter stats for 'mpirun --use-hwthread-cpus -np 13 ../ompd.out 50 30' (5 runs):
+
+         53,621.24 msec task-clock                #   10.894 CPUs utilized            ( +-  1.75% )
+            28,420      context-switches          #  506.162 /sec                     ( +-  0.45% )
+             1,130      cpu-migrations            #   20.125 /sec                     ( +-  1.98% )
+            85,464      page-faults               #    1.522 K/sec                    ( +-  0.43% )
+   136,257,294,775      cycles                    #    2.427 GHz                      ( +-  1.75% )
+   371,363,636,453      instructions              #    2.60  insn per cycle           ( +-  1.24% )
+    55,840,690,781      branches                  #  994.526 M/sec                    ( +-  1.74% )
+       193,919,295      branch-misses             #    0.33% of all branches          ( +-  3.03% )
+
+            4.9221 +- 0.0699 seconds time elapsed  ( +-  1.42% )
+

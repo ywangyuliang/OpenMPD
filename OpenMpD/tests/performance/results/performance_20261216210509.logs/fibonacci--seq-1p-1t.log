@@ -1,0 +1,29 @@
+fibonacci(50) = 12586269025
+time: 34.605328 seconds
+OMPD_CALC_TIME_SECONDS=34.605327606
+fibonacci(50) = 12586269025
+time: 34.610577 seconds
+OMPD_CALC_TIME_SECONDS=34.610576630
+fibonacci(50) = 12586269025
+time: 34.647240 seconds
+OMPD_CALC_TIME_SECONDS=34.647239685
+fibonacci(50) = 12586269025
+time: 34.607891 seconds
+OMPD_CALC_TIME_SECONDS=34.607891083
+fibonacci(50) = 12586269025
+time: 34.612186 seconds
+OMPD_CALC_TIME_SECONDS=34.612186432
+
+ Performance counter stats for '../sequential.out 50 30' (5 runs):
+
+         34,598.81 msec task-clock                #    0.999 CPUs utilized            ( +-  0.02% )
+             3,238      context-switches          #   93.586 /sec                     ( +-  2.74% )
+                 0      cpu-migrations            #    0.000 /sec                   
+                65      page-faults               #    1.879 /sec                     ( +-  1.04% )
+   110,367,682,444      cycles                    #    3.190 GHz                      ( +-  0.01% )
+   337,845,904,358      instructions              #    3.06  insn per cycle           ( +-  0.00% )
+    48,487,106,827      branches                  #    1.401 G/sec                    ( +-  0.00% )
+       151,554,074      branch-misses             #    0.31% of all branches          ( +-  0.37% )
+
+          34.61799 +- 0.00774 seconds time elapsed  ( +-  0.02% )
+

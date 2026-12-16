@@ -1,0 +1,154 @@
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+
+MANDELBROT
+  C version
+
+  Create an ASCII PPM image of the Mandelbrot set.
+
+  For each point C = X + i*Y
+  with X range [-2.250000,1.250000]
+  and  Y range [-1.750000,1.750000]
+  carry out 8000 iterations of the map
+  Z(n+1) = Z(n)^2 + C.
+  If the iterates stay bounded (norm less than 2)
+  then C is taken to be a member of the set.
+
+  An ASCII PPM image of the set is created using
+    N = 2048 pixels in the X direction and
+    N = 2048 pixels in the Y direction.
+c_max 7965
+Tiempo Mandelbrot = 2.605912 segundos
+OMPD_CALC_TIME_SECONDS=2.605911970
+
+  ASCII PPM image data stored in "mandelbrot.ppm".
+
+MANDELBROT
+  Normal end of execution.
+
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+
+MANDELBROT
+  C version
+
+  Create an ASCII PPM image of the Mandelbrot set.
+
+  For each point C = X + i*Y
+  with X range [-2.250000,1.250000]
+  and  Y range [-1.750000,1.750000]
+  carry out 8000 iterations of the map
+  Z(n+1) = Z(n)^2 + C.
+  If the iterates stay bounded (norm less than 2)
+  then C is taken to be a member of the set.
+
+  An ASCII PPM image of the set is created using
+    N = 2048 pixels in the X direction and
+    N = 2048 pixels in the Y direction.
+c_max 7965
+Tiempo Mandelbrot = 2.584303 segundos
+OMPD_CALC_TIME_SECONDS=2.584302902
+
+  ASCII PPM image data stored in "mandelbrot.ppm".
+
+MANDELBROT
+  Normal end of execution.
+
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+
+MANDELBROT
+  C version
+
+  Create an ASCII PPM image of the Mandelbrot set.
+
+  For each point C = X + i*Y
+  with X range [-2.250000,1.250000]
+  and  Y range [-1.750000,1.750000]
+  carry out 8000 iterations of the map
+  Z(n+1) = Z(n)^2 + C.
+  If the iterates stay bounded (norm less than 2)
+  then C is taken to be a member of the set.
+
+  An ASCII PPM image of the set is created using
+    N = 2048 pixels in the X direction and
+    N = 2048 pixels in the Y direction.
+c_max 7965
+Tiempo Mandelbrot = 2.585892 segundos
+OMPD_CALC_TIME_SECONDS=2.585891962
+
+  ASCII PPM image data stored in "mandelbrot.ppm".
+
+MANDELBROT
+  Normal end of execution.
+
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+
+MANDELBROT
+  C version
+
+  Create an ASCII PPM image of the Mandelbrot set.
+
+  For each point C = X + i*Y
+  with X range [-2.250000,1.250000]
+  and  Y range [-1.750000,1.750000]
+  carry out 8000 iterations of the map
+  Z(n+1) = Z(n)^2 + C.
+  If the iterates stay bounded (norm less than 2)
+  then C is taken to be a member of the set.
+
+  An ASCII PPM image of the set is created using
+    N = 2048 pixels in the X direction and
+    N = 2048 pixels in the Y direction.
+c_max 7965
+Tiempo Mandelbrot = 2.555340 segundos
+OMPD_CALC_TIME_SECONDS=2.555340052
+
+  ASCII PPM image data stored in "mandelbrot.ppm".
+
+MANDELBROT
+  Normal end of execution.
+
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+
+MANDELBROT
+  C version
+
+  Create an ASCII PPM image of the Mandelbrot set.
+
+  For each point C = X + i*Y
+  with X range [-2.250000,1.250000]
+  and  Y range [-1.750000,1.750000]
+  carry out 8000 iterations of the map
+  Z(n+1) = Z(n)^2 + C.
+  If the iterates stay bounded (norm less than 2)
+  then C is taken to be a member of the set.
+
+  An ASCII PPM image of the set is created using
+    N = 2048 pixels in the X direction and
+    N = 2048 pixels in the Y direction.
+c_max 7965
+Tiempo Mandelbrot = 2.572024 segundos
+OMPD_CALC_TIME_SECONDS=2.572024107
+
+  ASCII PPM image data stored in "mandelbrot.ppm".
+
+MANDELBROT
+  Normal end of execution.
+
+
+ Performance counter stats for 'mpirun -np 8 ../ompd.out' (5 runs):
+
+         21,037.84 msec task-clock                #    6.662 CPUs utilized            ( +-  0.30% )
+            12,847      context-switches          #  607.930 /sec                     ( +-  0.60% )
+               175      cpu-migrations            #    8.281 /sec                     ( +-  2.52% )
+            73,200      page-faults               #    3.464 K/sec                    ( +-  0.01% )
+    57,740,825,558      cycles                    #    2.732 GHz                      ( +-  0.26% )
+    90,722,349,371      instructions              #    1.57  insn per cycle           ( +-  0.49% )
+    22,367,115,178      branches                  #    1.058 G/sec                    ( +-  0.45% )
+         9,874,258      branch-misses             #    0.04% of all branches          ( +-  1.05% )
+
+            3.1580 +- 0.0105 seconds time elapsed  ( +-  0.33% )
+

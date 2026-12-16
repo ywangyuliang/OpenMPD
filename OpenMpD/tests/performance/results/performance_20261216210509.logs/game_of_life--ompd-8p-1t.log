@@ -1,0 +1,34 @@
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Execution time: 2.28651 seconds
+OMPD_CALC_TIME_SECONDS=2.286509000
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Execution time: 2.25618 seconds
+OMPD_CALC_TIME_SECONDS=2.256181000
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Execution time: 2.26356 seconds
+OMPD_CALC_TIME_SECONDS=2.263562000
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Execution time: 2.2484 seconds
+OMPD_CALC_TIME_SECONDS=2.248399000
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Execution time: 2.26994 seconds
+OMPD_CALC_TIME_SECONDS=2.269940000
+
+ Performance counter stats for 'mpirun -np 8 ../ompd.out 1000 1000 8000 0' (5 runs):
+
+         18,762.44 msec task-clock                #    6.583 CPUs utilized            ( +-  0.28% )
+            11,727      context-switches          #  626.039 /sec                     ( +-  0.65% )
+               176      cpu-migrations            #    9.396 /sec                     ( +-  3.60% )
+            42,941      page-faults               #    2.292 K/sec                    ( +-  0.04% )
+    51,149,629,595      cycles                    #    2.731 GHz                      ( +-  0.25% )
+   184,535,730,147      instructions              #    3.61  insn per cycle           ( +-  0.17% )
+    17,425,733,345      branches                  #  930.263 M/sec                    ( +-  0.36% )
+        17,516,341      branch-misses             #    0.10% of all branches          ( +-  3.45% )
+
+            2.8502 +- 0.0123 seconds time elapsed  ( +-  0.43% )
+

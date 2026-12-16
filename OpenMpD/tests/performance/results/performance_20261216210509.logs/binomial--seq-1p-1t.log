@@ -1,0 +1,39 @@
+binomial(35, 17) = 4537567650
+expected = 4537567650
+correct = yes
+time: 6.141455 seconds
+OMPD_CALC_TIME_SECONDS=6.141455173
+binomial(35, 17) = 4537567650
+expected = 4537567650
+correct = yes
+time: 6.157817 seconds
+OMPD_CALC_TIME_SECONDS=6.157817125
+binomial(35, 17) = 4537567650
+expected = 4537567650
+correct = yes
+time: 6.167051 seconds
+OMPD_CALC_TIME_SECONDS=6.167050838
+binomial(35, 17) = 4537567650
+expected = 4537567650
+correct = yes
+time: 6.164855 seconds
+OMPD_CALC_TIME_SECONDS=6.164855003
+binomial(35, 17) = 4537567650
+expected = 4537567650
+correct = yes
+time: 6.184562 seconds
+OMPD_CALC_TIME_SECONDS=6.184561968
+
+ Performance counter stats for '../sequential.out 35 17 20' (5 runs):
+
+          6,182.76 msec task-clock                #    1.003 CPUs utilized            ( +-  0.11% )
+               580      context-switches          #   94.135 /sec                     ( +-  0.71% )
+                 0      cpu-migrations            #    0.000 /sec                   
+                65      page-faults               #   10.550 /sec                     ( +-  0.62% )
+    19,619,563,668      cycles                    #    3.184 GHz                      ( +-  0.08% )
+    67,052,071,400      instructions              #    3.43  insn per cycle           ( +-  0.00% )
+    22,699,470,515      branches                  #    3.684 G/sec                    ( +-  0.00% )
+        63,259,122      branch-misses             #    0.28% of all branches          ( +-  1.06% )
+
+           6.16444 +- 0.00698 seconds time elapsed  ( +-  0.11% )
+

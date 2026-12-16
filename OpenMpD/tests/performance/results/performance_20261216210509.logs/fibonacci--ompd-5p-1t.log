@@ -1,0 +1,39 @@
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+fibonacci(50) = 12586269025
+time: 9.816157 seconds
+OMPD_CALC_TIME_SECONDS=9.816157341
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+fibonacci(50) = 12586269025
+time: 10.073569 seconds
+OMPD_CALC_TIME_SECONDS=10.073569298
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+fibonacci(50) = 12586269025
+time: 9.792853 seconds
+OMPD_CALC_TIME_SECONDS=9.792853355
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+fibonacci(50) = 12586269025
+time: 9.874833 seconds
+OMPD_CALC_TIME_SECONDS=9.874833107
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+fibonacci(50) = 12586269025
+time: 9.881232 seconds
+OMPD_CALC_TIME_SECONDS=9.881232262
+
+ Performance counter stats for 'mpirun -np 5 ../ompd.out 50 30' (5 runs):
+
+         49,873.05 msec task-clock                #    4.750 CPUs utilized            ( +-  0.50% )
+            12,141      context-switches          #  243.224 /sec                     ( +-  0.25% )
+               116      cpu-migrations            #    2.324 /sec                     ( +-  4.06% )
+            66,665      page-faults               #    1.336 K/sec                    ( +-  0.09% )
+   148,255,151,397      cycles                    #    2.970 GHz                      ( +-  0.49% )
+   424,516,553,321      instructions              #    2.86  insn per cycle           ( +-  0.18% )
+    65,788,547,513      branches                  #    1.318 G/sec                    ( +-  0.24% )
+       225,966,809      branch-misses             #    0.34% of all branches          ( +-  0.32% )
+
+           10.4990 +- 0.0538 seconds time elapsed  ( +-  0.51% )
+

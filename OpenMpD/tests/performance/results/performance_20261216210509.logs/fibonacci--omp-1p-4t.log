@@ -1,0 +1,29 @@
+fibonacci(50) = 12586269025
+time: 13.440964 seconds
+OMPD_CALC_TIME_SECONDS=13.440963518
+fibonacci(50) = 12586269025
+time: 14.719831 seconds
+OMPD_CALC_TIME_SECONDS=14.719830807
+fibonacci(50) = 12586269025
+time: 14.568596 seconds
+OMPD_CALC_TIME_SECONDS=14.568596449
+fibonacci(50) = 12586269025
+time: 14.694413 seconds
+OMPD_CALC_TIME_SECONDS=14.694412688
+fibonacci(50) = 12586269025
+time: 14.563224 seconds
+OMPD_CALC_TIME_SECONDS=14.563223837
+
+ Performance counter stats for '../openmp.out 50 30' (5 runs):
+
+         34,955.09 msec task-clock                #    2.428 CPUs utilized            ( +-  0.15% )
+             3,319      context-switches          #   94.579 /sec                     ( +-  1.02% )
+                 7      cpu-migrations            #    0.199 /sec                     ( +-  9.48% )
+               142      page-faults               #    4.046 /sec                     ( +-  3.72% )
+   110,934,641,817      cycles                    #    3.161 GHz                      ( +-  0.01% )
+   334,783,124,899      instructions              #    3.02  insn per cycle           ( +-  0.00% )
+    48,742,528,695      branches                  #    1.389 G/sec                    ( +-  0.00% )
+       155,044,815      branch-misses             #    0.32% of all branches          ( +-  0.50% )
+
+            14.399 +- 0.241 seconds time elapsed  ( +-  1.68% )
+

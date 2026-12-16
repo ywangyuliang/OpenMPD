@@ -1,0 +1,24 @@
+Execution time: 2.84029 seconds
+OMPD_CALC_TIME_SECONDS=2.840288887
+Execution time: 2.83931 seconds
+OMPD_CALC_TIME_SECONDS=2.839311621
+Execution time: 2.83863 seconds
+OMPD_CALC_TIME_SECONDS=2.838631168
+Execution time: 2.8311 seconds
+OMPD_CALC_TIME_SECONDS=2.831097133
+Execution time: 2.82357 seconds
+OMPD_CALC_TIME_SECONDS=2.823572499
+
+ Performance counter stats for '../openmp.out 1000 1000 8000 0' (5 runs):
+
+         22,570.25 msec task-clock                #    7.936 CPUs utilized            ( +-  0.11% )
+             2,029      context-switches          #   89.548 /sec                     ( +-  0.71% )
+                 2      cpu-migrations            #    0.088 /sec                     ( +-143.70% )
+             4,008      page-faults               #  176.889 /sec                     ( +-  0.08% )
+    62,556,396,471      cycles                    #    2.761 GHz                      ( +-  0.09% )
+   200,560,159,378      instructions              #    3.20  insn per cycle           ( +-  0.02% )
+    24,270,985,201      branches                  #    1.071 G/sec                    ( +-  0.04% )
+        16,894,495      branch-misses             #    0.07% of all branches          ( +-  0.04% )
+
+           2.84409 +- 0.00348 seconds time elapsed  ( +-  0.12% )
+

@@ -1,0 +1,8 @@
+JuliaOMPD
+prueba_mandel
+mat_ompd
+mdOMPD
+game_of_life
+image_halo_gaussian_5
+fibonacci
+binomial

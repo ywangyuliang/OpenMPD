@@ -47,7 +47,7 @@ extern symbol_table table;
                 }
 
                 allocation_code += (indentation + "for (int __alloc" + std::to_string(j-2) + " = 0; __alloc" + std::to_string(j-2)
-                + " < " + values.at(j) + "; __alloc" + std::to_string(j-2) + "++) {\n");
+                + " < " + values.at(j-1) + "; __alloc" + std::to_string(j-2) + "++) {\n");
 
                 allocation_code += "\t" + indentation + values.at(0);
 

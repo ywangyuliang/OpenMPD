@@ -34,6 +34,8 @@ void translator_distribute_state_reset(translator_distribute_state_t *state)
     state->for_state = 0;
     state->brace_count = DISTRIBUTE_BRACE_CLOSED;
     state->insert_for_braces = 0;
+    state->step_operation = NONEOP;
+    state->step.clear();
     state->pending_lines.clear();
     state->loop_variable.clear();
     state->schedule_expr.clear();

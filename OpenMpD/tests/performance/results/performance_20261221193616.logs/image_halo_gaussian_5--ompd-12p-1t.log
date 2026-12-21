@@ -1,0 +1,49 @@
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Imagen leida: 512x512
+Filtro gaussian 5x5 completado en 1.022042 s
+OMPD_CALC_TIME_SECONDS=1.022042000
+Para visualizar:
+convert result.out result.out.png
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Imagen leida: 512x512
+Filtro gaussian 5x5 completado en 1.034234 s
+OMPD_CALC_TIME_SECONDS=1.034234000
+Para visualizar:
+convert result.out result.out.png
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Imagen leida: 512x512
+Filtro gaussian 5x5 completado en 1.044788 s
+OMPD_CALC_TIME_SECONDS=1.044788000
+Para visualizar:
+convert result.out result.out.png
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Imagen leida: 512x512
+Filtro gaussian 5x5 completado en 1.060981 s
+OMPD_CALC_TIME_SECONDS=1.060981000
+Para visualizar:
+convert result.out result.out.png
+Authorization required, but no authorization protocol specified
+Authorization required, but no authorization protocol specified
+Imagen leida: 512x512
+Filtro gaussian 5x5 completado en 1.057517 s
+OMPD_CALC_TIME_SECONDS=1.057517000
+Para visualizar:
+convert result.out result.out.png
+
+ Performance counter stats for 'mpirun -np 12 ../ompd.out gaussian 5 ../../../../../examples/halo/image_filters/lenna.pgm result.out 1000' (5 runs):
+
+         13,687.32 msec task-clock                #    8.166 CPUs utilized            ( +-  0.62% )
+            17,941      context-switches          #    1.330 K/sec                    ( +-  1.04% )
+               510      cpu-migrations            #   37.803 /sec                     ( +-  2.44% )
+            39,925      page-faults               #    2.959 K/sec                    ( +-  0.07% )
+    34,088,269,360      cycles                    #    2.527 GHz                      ( +-  0.46% )
+   113,589,763,807      instructions              #    3.37  insn per cycle           ( +-  0.27% )
+    20,308,181,764      branches                  #    1.505 G/sec                    ( +-  0.29% )
+        19,176,365      branch-misses             #    0.09% of all branches          ( +-  1.84% )
+
+            1.6761 +- 0.0143 seconds time elapsed  ( +-  0.85% )
+

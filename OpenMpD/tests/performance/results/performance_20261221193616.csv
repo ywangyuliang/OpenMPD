@@ -1,0 +1,12 @@
+benchmark,family,comparison_group,variant,processes,application_processes,threads,total_resources,repetitions,mean_seconds,calculation_mean_seconds
+image_halo_gaussian_5,halo,core,seq,1,1,1,1,5,8.460520000,8.441146088
+image_halo_gaussian_5,halo,core,omp,1,1,2,2,5,4.939400000,4.917147094
+image_halo_gaussian_5,halo,core,omp,1,1,4,4,5,2.542000000,2.520605411
+image_halo_gaussian_5,halo,core,omp,1,1,8,8,5,1.468260000,1.446033848
+image_halo_gaussian_5,halo,core,omp,1,1,12,12,5,1.161920000,1.143246812
+image_halo_gaussian_5,halo,core,omp,1,1,24,24,5,0.971540000,0.951371621
+image_halo_gaussian_5,halo,core,ompd,2,2,1,2,5,4.934200000,4.371825200
+image_halo_gaussian_5,halo,core,ompd,4,4,1,4,5,2.832200000,2.275000600
+image_halo_gaussian_5,halo,core,ompd,8,8,1,8,5,1.918800000,1.311579400
+image_halo_gaussian_5,halo,core,ompd,12,12,1,12,5,1.676100000,1.043912400
+image_halo_gaussian_5,halo,core,ompd,24,24,1,24,5,1.486250000,0.798457400

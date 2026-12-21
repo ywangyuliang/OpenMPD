@@ -1,0 +1,39 @@
+Imagen leida: 512x512
+Filtro Gaussiano 5x5 completado en 1.454486 s
+OMPD_CALC_TIME_SECONDS=1.454486112
+Para visualizar:
+convert result.out result.out.png
+Imagen leida: 512x512
+Filtro Gaussiano 5x5 completado en 1.438604 s
+OMPD_CALC_TIME_SECONDS=1.438603983
+Para visualizar:
+convert result.out result.out.png
+Imagen leida: 512x512
+Filtro Gaussiano 5x5 completado en 1.437318 s
+OMPD_CALC_TIME_SECONDS=1.437318295
+Para visualizar:
+convert result.out result.out.png
+Imagen leida: 512x512
+Filtro Gaussiano 5x5 completado en 1.451263 s
+OMPD_CALC_TIME_SECONDS=1.451262573
+Para visualizar:
+convert result.out result.out.png
+Imagen leida: 512x512
+Filtro Gaussiano 5x5 completado en 1.448498 s
+OMPD_CALC_TIME_SECONDS=1.448498279
+Para visualizar:
+convert result.out result.out.png
+
+ Performance counter stats for '../openmp.out gaussian 5 ../../../../../examples/halo/image_filters/lenna.pgm result.out 1000' (5 runs):
+
+         11,599.57 msec task-clock                #    7.900 CPUs utilized            ( +-  0.23% )
+             1,088      context-switches          #   93.941 /sec                     ( +-  0.95% )
+                16      cpu-migrations            #    1.381 /sec                     ( +- 10.16% )
+             1,150      page-faults               #   99.294 /sec                     ( +-  0.69% )
+    31,976,464,097      cycles                    #    2.761 GHz                      ( +-  0.21% )
+   115,375,816,134      instructions              #    3.62  insn per cycle           ( +-  0.03% )
+    17,764,827,673      branches                  #    1.534 G/sec                    ( +-  0.05% )
+         1,213,388      branch-misses             #    0.01% of all branches          ( +-  3.46% )
+
+           1.46826 +- 0.00335 seconds time elapsed  ( +-  0.23% )
+

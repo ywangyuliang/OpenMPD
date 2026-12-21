@@ -156,8 +156,7 @@ void read_pgm_data(const char *filename, int height, int width, float img[height
     fscanf(f, "%d", &maxval);
     fgetc(f);
 
-    /* Read pixel data */
-    #pragma omp parallel for
+    /* Read sequentially: a shared FILE cursor can't be parallelized safely */
     for (int i = 0; i < height; i++) {
         for (int j = 0; j < width; j++) {
             unsigned char pixel;
